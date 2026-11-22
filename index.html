@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10262a">
+  <meta name="description" content="An interactive data story about hospitalised injuries from road crashes in Australia, 2017–2021.">
+  <title>The road after the crash — Australian road injury data story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/d3.min.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+<body>
+  <a class="skip-link" href="#main">Skip to the story</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="The road after the crash, back to top"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>THE ROAD<span class="brand-slash"> / </span>AFTER</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">☰</span></button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="#story">The story</a>
+      <a href="#shift">The shift</a>
+      <a href="#explore">Explore the data</a>
+      <a href="#method">About the data</a><a href="dashboard/">Dashboard ↗</a>
+    </nav>
+    <span class="header-edition">AUSTRALIA / 2017–2021</span>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner shell">
+        <div class="hero-copy">
+          <p class="eyebrow light"><span class="eyebrow-line"></span> AN INTERACTIVE DATA STORY <span class="eyebrow-index">01 / 04</span></p>
+          <h1 id="hero-title">The crash is only <em>the beginning.</em></h1>
+          <p class="hero-lede">Road deaths make headlines. The thousands of people admitted to hospital after a crash tell another part of Australia’s road safety story.</p>
+          <a class="round-link" href="#story"><span>Follow the story</span><span class="arrow-circle" aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-label="2021 road crash hospitalisations: 39,112 people" role="img">
+          <div class="road-graphic" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="hero-number-card"><span class="number-kicker">IN 2021</span><strong>39,112</strong><span class="number-desc">hospitalised injuries<br>from road crashes</span><span class="number-source">BITRE / AUSTRALIA</span></div>
+          <div class="hero-art-caption">BEYOND THE HEADLINE <span>↗</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom shell"><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span><span>DATA STORY / 05 MIN READ</span></div>
+    </section>
+
+    <section class="intro-strip" aria-label="Story overview"><div class="shell intro-grid"><span class="chapter-label">THE QUESTION <b>↗</b></span><p>What changed in the number of people hospitalised after road crashes—and <strong>whose experience is hidden in the total?</strong></p><span class="asterisk" aria-hidden="true">✳</span></div></section>
+
+    <section class="chapter national" id="story" aria-labelledby="story-title">
+      <div class="shell">
+        <div class="chapter-heading"><p class="eyebrow"><span class="eyebrow-line"></span> CHAPTER 01 <span class="eyebrow-index">THE BIG PICTURE</span></p><div class="heading-grid"><h2 id="story-title">A steady total.<br><em>An uneven path.</em></h2><p>Hospitalised injuries stayed close to 39,000 in 2017–2019, fell in 2020, then rose again in 2021. Select a point to read the exact count.</p></div></div>
+        <div class="chart-card trend-card"><div class="card-head"><div><p class="chart-kicker">NATIONAL TREND / ANNUAL COUNT</p><h3>Injuries requiring hospitalisation</h3></div><div class="chart-pulse" aria-live="polite"><strong id="trend-value">39,112</strong><span id="trend-year">2021</span></div></div><div class="chart-frame"><svg id="trend-chart" role="img" aria-label="Line chart of national hospitalised road crash injuries, 2017 to 2021"></svg></div><div class="chart-foot"><span>2017–2021 • AUSTRALIA</span><span>FOCUS OR SELECT A YEAR TO EXPLORE</span></div></div>
+        <div class="insight-row"><span class="insight-icon" aria-hidden="true">↘</span><p><strong>2020 broke the pattern.</strong> Admissions fell from 39,643 in 2019 to 37,654 in 2020, then returned to 39,112 in 2021. The count alone does not tell us why.</p><span class="insight-ref">01 / READING THE TREND</span></div>
+      </div>
+    </section>
+
+    <section class="chapter shift" id="shift" aria-labelledby="shift-title">
+      <div class="shell">
+        <div class="chapter-heading"><p class="eyebrow light"><span class="eyebrow-line"></span> CHAPTER 02 <span class="eyebrow-index">THE CHANGING MIX</span></p><div class="heading-grid"><h2 id="shift-title">One total.<br><em>Different directions.</em></h2><p>The national figure can conceal contrasting patterns. Compare the change in each road user group against an earlier year.</p></div></div>
+        <div class="shift-layout"><div class="shift-aside"><span class="aside-index">02 / A CLOSER LOOK</span><p class="aside-big">Cyclist injuries moved <em>against</em> the overall direction.</p><p>Between 2019 and 2021, pedal cyclist hospitalisations increased while several other groups recorded fewer admissions.</p><div class="filter-block"><span class="filter-label">COMPARE 2021 WITH</span><div class="segmented" role="group" aria-label="Comparison year"><button type="button" data-baseline="2017">2017</button><button type="button" data-baseline="2019" aria-pressed="true">2019</button></div></div></div><div class="chart-card change-card"><div class="card-head"><div><p class="chart-kicker">CHANGE IN COUNTS</p><h3 id="change-heading">2019 → 2021 by road user</h3></div><span class="chart-unit">%</span></div><div class="chart-frame change-frame"><svg id="change-chart" role="img" aria-label="Diverging bar chart of percentage changes in hospitalisations by road user"></svg></div><div class="sr-only"><table id="change-table"><caption>Change in road user hospitalised injury counts</caption><thead><tr><th scope="col">Road user</th><th scope="col">Earlier count</th><th scope="col">2021 count</th><th scope="col">Percentage change</th></tr></thead><tbody></tbody></table></div><p class="chart-note">Percent change in hospitalised injury counts for each category, <span id="baseline-note">2019</span> to 2021. These are not changes in individual risk.</p></div></div>
+        <div class="shift-footer"><span>↓</span><p>To see the scale behind those changes, look at the number of people in each group.</p></div>
+      </div>
+    </section>
+
+    <section class="chapter explore" id="explore" aria-labelledby="explore-title">
+      <div class="shell"><div class="chapter-heading"><p class="eyebrow"><span class="eyebrow-line"></span> CHAPTER 03 <span class="eyebrow-index">EXPLORE THE COUNTS</span></p><div class="heading-grid"><h2 id="explore-title">Who makes up<br><em>the total?</em></h2><p>Choose a year to compare the six road user categories. Bars share the same zero baseline, so their lengths can be compared directly.</p></div></div>
+        <div class="explore-panel"><div class="explore-top"><div><span class="chart-kicker">ROAD USER GROUPS / AUSTRALIA</span><h3>Hospitalised injuries by road user</h3></div><div class="year-control"><label for="year-select">SELECT YEAR</label><select id="year-select"><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021" selected>2021</option></select></div></div><div class="explore-body"><div class="chart-frame group-frame"><svg id="group-chart" role="img" aria-label="Horizontal bar chart of hospitalised injuries by road user in 2021"></svg></div><aside class="group-detail" aria-live="polite"><span class="detail-tag">SELECTED GROUP</span><div class="detail-glyph" aria-hidden="true">↗</div><h4 id="detail-name">Car drivers</h4><strong id="detail-count">13,710</strong><span id="detail-share">35.1% of the 2021 total</span><p id="detail-caption">Select or focus a bar to inspect another group.</p></aside></div><div class="explore-bottom"><p><strong>Read this carefully.</strong> More admissions do not necessarily mean a higher chance of injury. These counts are not adjusted for how many people use each mode or how far they travel.</p><span>2017–2021</span></div></div>
+      </div>
+    </section>
+
+    <section class="takeaway" aria-labelledby="takeaway-title"><div class="shell takeaway-grid"><span class="takeaway-mark" aria-hidden="true">“</span><div><p class="eyebrow light">THE TAKEAWAY</p><h2 id="takeaway-title">The number is a starting point.<br><em>The pattern is the story.</em></h2><p>Hospitalisation counts reveal the scale of harm and how its composition changes. They invite better questions about who is affected—and where more context is needed.</p></div><a href="#method" class="round-link"><span>How to read the data</span><span class="arrow-circle" aria-hidden="true">↘</span></a></div></section>
+
+    <section class="chapter method" id="method" aria-labelledby="method-title"><div class="shell"><div class="chapter-heading"><p class="eyebrow"><span class="eyebrow-line"></span> CHAPTER 04 <span class="eyebrow-index">METHOD &amp; SOURCES</span></p><div class="heading-grid"><h2 id="method-title">What the data<br><em>can tell us.</em></h2><p>Transparency matters. These notes explain exactly what is plotted and the limits of the conclusions.</p></div></div><div class="method-grid"><article><span>01 / MEASURE</span><h3>Hospitalised injuries</h3><p>The charts count injuries resulting in a confirmed hospital admission after a road traffic crash. They do not count all crashes or measure severity within each admission.</p></article><article><span>02 / COMPARABILITY</span><h3>Counts ≠ risk</h3><p>Without a denominator such as population or travel exposure, a larger group count cannot be interpreted as a higher individual risk. Admission policy changes can also affect comparisons over time.</p></article><article><span>03 / PROVENANCE</span><h3>A documented prototype</h3><p>This design uses the 2017–2021 rows of BITRE’s <em>Road Trauma Australia 2024</em>, Table 11. The course brief names BITRE’s September 2023 hospitalised injury workbook as the primary dataset for the final project.</p></article></div><div class="source-box"><div><span class="chart-kicker">DATA &amp; FURTHER READING</span><h3>Trace every number.</h3></div><div class="source-links"><a href="https://www.bitre.gov.au/sites/default/files/documents/road-trauma-australia-2024.pdf" target="_blank" rel="noopener noreferrer">BITRE report, Table 11 <span aria-hidden="true">↗</span></a><a href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury" target="_blank" rel="noopener noreferrer">Assigned data workbooks <span aria-hidden="true">↗</span></a><a href="https://www.bitre.gov.au/sites/default/files/documents/hospitalised-injury-data-dictionary-september-2023.pdf" target="_blank" rel="noopener noreferrer">Data dictionary <span aria-hidden="true">↗</span></a><a href="data/road-user-2017-2021.csv" download>Download chart data <span aria-hidden="true">↓</span></a></div></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-grid"><div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>THE ROAD<span class="brand-slash"> / </span>AFTER</span></a><p>A data story about the people behind Australian road injury statistics.</p></div><div><span>EXPLORE</span><a href="#story">The story</a><a href="#shift">The shift</a><a href="#explore">Explore the data</a></div><div><span>PROJECT</span><a href="#method">Method &amp; sources</a><a href="DESIGN-DRAFT.md">Design draft</a><a href="dashboard/">Dashboard ↗</a><a href="https://app.powerbi.com/view?r=eyJrIjoiZWQ0NTQ3ZDMtYWM1ZS00ZTNhLTlmZmMtZWY1MWFjOWNjODc5IiwidCI6ImFhMjFiNjQwLWJhYzItNDU2ZC04NTA1LWYyY2MwN2Y1MTc4NCJ9" target="_blank" rel="noopener noreferrer">Power BI reference ↗</a></div></div><div class="shell footer-bottom"><span>COS30045 / DATA VISUALISATION</span><span>DESIGN PROTOTYPE • 2026</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+  <div id="load-error" role="alert" hidden>Chart data could not load. Please refresh the page or check the local server.</div>
+</body>
+</html>

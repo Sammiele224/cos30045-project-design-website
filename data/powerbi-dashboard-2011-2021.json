@@ -1,0 +1,889 @@
+{
+  "source": "https://app.powerbi.com/view?r=eyJrIjoiZWQ0NTQ3ZDMtYWM1ZS00ZTNhLTlmZmMtZWY1MWFjOWNjODc5IiwidCI6ImFhMjFiNjQwLWJhYzItNDU2ZC04NTA1LWYyY2MwN2Y1MTc4NCJ9",
+  "extracted": "2026-11-16",
+  "note": "Public Power BI report query data. Prototype snapshot; verify against assigned BITRE workbook and KNIME export before assessment.",
+  "totals": [
+    {
+      "year": 2011,
+      "total": 34033
+    },
+    {
+      "year": 2012,
+      "total": 34024
+    },
+    {
+      "year": 2013,
+      "total": 35001
+    },
+    {
+      "year": 2014,
+      "total": 35515
+    },
+    {
+      "year": 2015,
+      "total": 37082
+    },
+    {
+      "year": 2016,
+      "total": 38963
+    },
+    {
+      "year": 2017,
+      "total": 39339
+    },
+    {
+      "year": 2018,
+      "total": 39590
+    },
+    {
+      "year": 2019,
+      "total": 39866
+    },
+    {
+      "year": 2020,
+      "total": 37966
+    },
+    {
+      "year": 2021,
+      "total": 39505
+    }
+  ],
+  "years": {
+    "2011": {
+      "age": [
+        {
+          "name": "0-7",
+          "count": 719
+        },
+        {
+          "name": "8-16",
+          "count": 2520
+        },
+        {
+          "name": "17-25",
+          "count": 8094
+        },
+        {
+          "name": "26-39",
+          "count": 8166
+        },
+        {
+          "name": "40-64",
+          "count": 10660
+        },
+        {
+          "name": "65-74",
+          "count": 1968
+        },
+        {
+          "name": "≥75",
+          "count": 1906
+        }
+      ],
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 21870
+        },
+        {
+          "name": "Regional",
+          "count": 10461
+        },
+        {
+          "name": "Remote",
+          "count": 1156
+        }
+      ],
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 11403
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 7565
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 5391
+        },
+        {
+          "name": "Passenger",
+          "count": 4905
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2754
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1405
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 610
+        }
+      ]
+    },
+    "2012": {
+      "age": [
+        {
+          "name": "0-7",
+          "count": 750
+        },
+        {
+          "name": "8-16",
+          "count": 2327
+        },
+        {
+          "name": "17-25",
+          "count": 8035
+        },
+        {
+          "name": "26-39",
+          "count": 8251
+        },
+        {
+          "name": "40-64",
+          "count": 10662
+        },
+        {
+          "name": "65-74",
+          "count": 1941
+        },
+        {
+          "name": "≥75",
+          "count": 2058
+        }
+      ],
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 21812
+        },
+        {
+          "name": "Regional",
+          "count": 10321
+        },
+        {
+          "name": "Remote",
+          "count": 1263
+        }
+      ],
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 11222
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 7728
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 5621
+        },
+        {
+          "name": "Passenger",
+          "count": 4785
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2672
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1433
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 563
+        }
+      ]
+    },
+    "2013": {
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 23134
+        },
+        {
+          "name": "Regional",
+          "count": 9984
+        },
+        {
+          "name": "Remote",
+          "count": 1220
+        }
+      ],
+      "age": [
+        {
+          "name": "0-7",
+          "count": 732
+        },
+        {
+          "name": "8-16",
+          "count": 2383
+        },
+        {
+          "name": "17-25",
+          "count": 7852
+        },
+        {
+          "name": "26-39",
+          "count": 8472
+        },
+        {
+          "name": "40-64",
+          "count": 11345
+        },
+        {
+          "name": "65-74",
+          "count": 2157
+        },
+        {
+          "name": "≥75",
+          "count": 2060
+        }
+      ],
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 11357
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 8018
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 6262
+        },
+        {
+          "name": "Passenger",
+          "count": 4868
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2657
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1303
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 536
+        }
+      ]
+    },
+    "2014": {
+      "age": [
+        {
+          "name": "0-7",
+          "count": 729
+        },
+        {
+          "name": "8-16",
+          "count": 2231
+        },
+        {
+          "name": "17-25",
+          "count": 7728
+        },
+        {
+          "name": "26-39",
+          "count": 8668
+        },
+        {
+          "name": "40-64",
+          "count": 11666
+        },
+        {
+          "name": "65-74",
+          "count": 2345
+        },
+        {
+          "name": "≥75",
+          "count": 2147
+        }
+      ],
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 23481
+        },
+        {
+          "name": "Regional",
+          "count": 10135
+        },
+        {
+          "name": "Remote",
+          "count": 1153
+        }
+      ],
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 11499
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 8334
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 6636
+        },
+        {
+          "name": "Passenger",
+          "count": 4680
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2554
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1304
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 508
+        }
+      ]
+    },
+    "2015": {
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 12607
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 8298
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 6716
+        },
+        {
+          "name": "Passenger",
+          "count": 5001
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2627
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1330
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 503
+        }
+      ],
+      "age": [
+        {
+          "name": "0-7",
+          "count": 750
+        },
+        {
+          "name": "8-16",
+          "count": 2439
+        },
+        {
+          "name": "17-25",
+          "count": 7882
+        },
+        {
+          "name": "26-39",
+          "count": 8977
+        },
+        {
+          "name": "40-64",
+          "count": 12199
+        },
+        {
+          "name": "65-74",
+          "count": 2465
+        },
+        {
+          "name": "≥75",
+          "count": 2370
+        }
+      ],
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 24557
+        },
+        {
+          "name": "Regional",
+          "count": 10502
+        },
+        {
+          "name": "Remote",
+          "count": 1178
+        }
+      ]
+    },
+    "2016": {
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 26344
+        },
+        {
+          "name": "Regional",
+          "count": 10662
+        },
+        {
+          "name": "Remote",
+          "count": 1144
+        }
+      ],
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 13597
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 8526
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 6904
+        },
+        {
+          "name": "Passenger",
+          "count": 5145
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2743
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1428
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 620
+        }
+      ],
+      "age": [
+        {
+          "name": "0-7",
+          "count": 736
+        },
+        {
+          "name": "8-16",
+          "count": 2476
+        },
+        {
+          "name": "17-25",
+          "count": 8474
+        },
+        {
+          "name": "26-39",
+          "count": 9451
+        },
+        {
+          "name": "40-64",
+          "count": 12749
+        },
+        {
+          "name": "65-74",
+          "count": 2677
+        },
+        {
+          "name": "≥75",
+          "count": 2400
+        }
+      ]
+    },
+    "2017": {
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 13714
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 8739
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 7076
+        },
+        {
+          "name": "Passenger",
+          "count": 5151
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2714
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1345
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 600
+        }
+      ],
+      "age": [
+        {
+          "name": "0-7",
+          "count": 740
+        },
+        {
+          "name": "8-16",
+          "count": 2498
+        },
+        {
+          "name": "17-25",
+          "count": 8468
+        },
+        {
+          "name": "26-39",
+          "count": 9508
+        },
+        {
+          "name": "40-64",
+          "count": 12937
+        },
+        {
+          "name": "65-74",
+          "count": 2777
+        },
+        {
+          "name": "≥75",
+          "count": 2411
+        }
+      ],
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 26279
+        },
+        {
+          "name": "Regional",
+          "count": 11038
+        },
+        {
+          "name": "Remote",
+          "count": 1054
+        }
+      ]
+    },
+    "2018": {
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 26168
+        },
+        {
+          "name": "Regional",
+          "count": 11209
+        },
+        {
+          "name": "Remote",
+          "count": 1200
+        }
+      ],
+      "age": [
+        {
+          "name": "0-7",
+          "count": 724
+        },
+        {
+          "name": "8-16",
+          "count": 2422
+        },
+        {
+          "name": "17-25",
+          "count": 8309
+        },
+        {
+          "name": "26-39",
+          "count": 9736
+        },
+        {
+          "name": "40-64",
+          "count": 12973
+        },
+        {
+          "name": "65-74",
+          "count": 2876
+        },
+        {
+          "name": "≥75",
+          "count": 2550
+        }
+      ],
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 14032
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 8623
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 6959
+        },
+        {
+          "name": "Passenger",
+          "count": 5275
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2661
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1437
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 603
+        }
+      ]
+    },
+    "2019": {
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 26555
+        },
+        {
+          "name": "Regional",
+          "count": 11045
+        },
+        {
+          "name": "Remote",
+          "count": 1099
+        }
+      ],
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 13907
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 8924
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 7302
+        },
+        {
+          "name": "Passenger",
+          "count": 5041
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2713
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1359
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 620
+        }
+      ],
+      "age": [
+        {
+          "name": "0-7",
+          "count": 704
+        },
+        {
+          "name": "8-16",
+          "count": 2495
+        },
+        {
+          "name": "17-25",
+          "count": 8102
+        },
+        {
+          "name": "26-39",
+          "count": 9641
+        },
+        {
+          "name": "40-64",
+          "count": 13170
+        },
+        {
+          "name": "65-74",
+          "count": 3068
+        },
+        {
+          "name": "≥75",
+          "count": 2686
+        }
+      ]
+    },
+    "2020": {
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 24925
+        },
+        {
+          "name": "Regional",
+          "count": 11054
+        },
+        {
+          "name": "Remote",
+          "count": 1172
+        }
+      ],
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 12629
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 8684
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 8332
+        },
+        {
+          "name": "Passenger",
+          "count": 4392
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2103
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1244
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 582
+        }
+      ],
+      "age": [
+        {
+          "name": "0-7",
+          "count": 714
+        },
+        {
+          "name": "8-16",
+          "count": 2799
+        },
+        {
+          "name": "17-25",
+          "count": 7971
+        },
+        {
+          "name": "26-39",
+          "count": 9202
+        },
+        {
+          "name": "40-64",
+          "count": 12342
+        },
+        {
+          "name": "65-74",
+          "count": 2779
+        },
+        {
+          "name": "≥75",
+          "count": 2159
+        }
+      ]
+    },
+    "2021": {
+      "roadUser": [
+        {
+          "name": "Driver",
+          "count": 13710
+        },
+        {
+          "name": "Motorcyclist",
+          "count": 8883
+        },
+        {
+          "name": "Pedal cyclist",
+          "count": 8163
+        },
+        {
+          "name": "Passenger",
+          "count": 4551
+        },
+        {
+          "name": "Pedestrian",
+          "count": 2334
+        },
+        {
+          "name": "Driver/Passenger",
+          "count": 1263
+        },
+        {
+          "name": "Other/Unknown",
+          "count": 601
+        }
+      ],
+      "age": [
+        {
+          "name": "0-7",
+          "count": 707
+        },
+        {
+          "name": "8-16",
+          "count": 2863
+        },
+        {
+          "name": "17-25",
+          "count": 8010
+        },
+        {
+          "name": "26-39",
+          "count": 9423
+        },
+        {
+          "name": "40-64",
+          "count": 13026
+        },
+        {
+          "name": "65-74",
+          "count": 3018
+        },
+        {
+          "name": "≥75",
+          "count": 2458
+        }
+      ],
+      "remoteness": [
+        {
+          "name": "Major Cities",
+          "count": 26355
+        },
+        {
+          "name": "Regional",
+          "count": 11407
+        },
+        {
+          "name": "Remote",
+          "count": 1114
+        }
+      ]
+    }
+  }
+}
