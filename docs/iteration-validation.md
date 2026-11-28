@@ -33,3 +33,15 @@ Findings should lead to concrete changes. For example, misunderstanding the rati
 ## 4.3 Current limits and release checks
 
 The shared main branch currently contains the starter pages. A final Mercury URL, successful portable KNIME run, original population-source trace, participant results and final submission receipt have not been verified. These are remaining activities, not gaps to fill with assumed results. The final Design Book must be updated with the exact merged revision, hosted URL and actual evaluation evidence before final submission.
+
+## Remoteness before and after
+
+![Earlier 2021 dumbbell preview](evidence/remoteness-before-dumbbell-2021.png)
+
+![Revised 2021 grouped columns and exact values](evidence/remoteness-after-columns-2021.png)
+
+Both figures compare 2021 and document the response to reported difficulty understanding the dumbbell design. They are design-preview evidence, not a participant-study result or D3 implementation screenshots of current main.
+
+Programming constraints included overlapping column labels on phones, so exact values moved to a table. Integration also requires one shared year state and missing values that stay missing. Each behaviour still needs checking in the rebuilt page.
+
+The team confirmed on 28 November that usability sessions have not been completed. The template requires an actual evaluation; the method alone does not satisfy that requirement.
