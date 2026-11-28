@@ -1,36 +1,53 @@
-# The road after the crash
+# Beyond the Crash
 
-Two responsive D3 website prototypes for the COS30045 hospitalised road crash injuries brief:
+N3RDS · COS30045 · Australian road crash hospitalisation rates, 2011–2021.
 
-- `index.html` — a guided, editorial data story. `DESIGN-DRAFT.md` contains its wireframe, storyboard, design choices, and usability test plan.
-- `dashboard/index.html` — a separate interactive dashboard with coordinated year and road user filters, additional charts, an exact-value table, and CSV download. `dashboard/DESIGN-NOTES.md` describes its layout and interactions.
+This is the starting structure for our website. The pages and chart placeholders are ready. The charts, filters, and final findings still need to be built.
 
-## Run locally
+## Run the website
+
+From this folder, run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/` for the story or `http://localhost:8000/dashboard/` for the dashboard. Both are static and can be copied to the university Mercury server after your team reviews them.
+Open `http://localhost:8000/`. You can also use `npm start` if Node.js is installed. No package installation is needed for the starter pages.
 
-## Data provenance
+## Where things go
 
-`data/road-user-2017-2021.csv` transcribes the 2017–2021 rows of Table 11, *Road Trauma Australia 2024*, Bureau of Infrastructure and Transport Research Economics (BITRE): https://www.bitre.gov.au/sites/default/files/documents/road-trauma-australia-2024.pdf
+```text
+.
+├── index.html              Home page
+├── pages/
+│   ├── explore.html        Five chart placeholders
+│   ├── method.html         Data source and method notes
+│   └── team.html           Team members and responsibilities
+├── assets/
+│   └── css/
+│       └── site.css        Shared styles for every page
+├── data/
+│   ├── README.md           Notes about the chart data
+│   └── processed/          Checked CSV files will go here
+├── .gitignore
+├── package.json
+└── README.md
+```
 
-`data/powerbi-dashboard-2011-2021.json` is a static snapshot of the public Power BI report linked in the assignment, read on 16 November 2026. It contains the 2011–2021 national totals and yearly road user, age, and remoteness chart values. These differ from some values in the later BITRE report used by the story page. Each site labels its own source; the figures should not be mixed without checking definitions and revisions.
+When we add chart code, put it in `assets/js/`. Put website images in `assets/images/` when needed. Add folders as we use them.
 
-The assigned primary dataset is BITRE's September 2023 Hospitalised Injury workbook: https://www.bitre.gov.au/resource/road-safety/hospitalised-injury. The workbook could not be downloaded in this environment. Before final submission, replace the prototype data with a verified export from your team's KNIME workflow, check revisions, and update the source notes. Submit the separate KNIME file and Design Book required by the assignment.
+## Planned charts
 
-The source data are injury counts, not injury rates or individual risks. See the [BITRE data dictionary](https://www.bitre.gov.au/sites/default/files/documents/hospitalised-injury-data-dictionary-september-2023.pdf) for definitions and series breaks.
+| Question | Chart |
+| --- | --- |
+| How did the national rate change? | Line chart with annual rates and a three-year average |
+| Which states had higher rates? | Ranked horizontal bars with a national reference |
+| How do rates differ by age and sex? | Heatmap with exact values |
+| How did the First Nations rate ratio change? | Area chart with a reference at 1.00 |
+| How do rates differ by remoteness? | Side-by-side columns with a table below |
 
-## Team submission checklist
+Rates use hospitalisations per 100,000 people. The rate-ratio chart uses a ratio instead. Check every figure against the final KNIME exports before adding findings.
 
-- Add your team's names and verified analytical findings.
-- Replace the prototype CSV with the KNIME processed primary dataset and include all used data in the KNIME workflow.
-- Conduct usability testing and document iterations in the Design Book; the draft contains a proposed protocol only.
-- Publish the final site on COS30045 Mercury and include its link plus the GitHub repository link in the submission comments.
-- Check APA 7 citations in the Design Book.
+## Working together
 
-## AI assistance disclosure
-
-These prototypes were generated with OpenAI Codex from prompts to design a data story and then a separate interactive dashboard using the linked Power BI context and the COS30045 brief and rubric. Assistance covered the wireframes, copy, HTML/CSS, D3 chart code, data extraction from the public report, and documentation. The team should review, understand, and edit all code and verify the data before submission.
+Use a branch for each task and ask the other member to review the pull request before merging into `main`. Keep slides, screenshots of old designs, temporary files, and earlier website copies outside this website repo.
