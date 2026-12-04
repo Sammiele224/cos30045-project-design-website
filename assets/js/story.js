@@ -58,6 +58,7 @@ export function setupStory(onChange) {
   }
   next.addEventListener("click", advance);
   cue.addEventListener("click", advance);
+  setupScrollAdvance(cue);
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (
@@ -86,4 +87,83 @@ export function setupStory(onChange) {
     { notify: false },
   );
   return { current: () => active };
+}
+
+function setupScrollAdvance(cue) {
+  const minimumDistance = 64;
+  let wheelDistance = 0;
+  let wheelTimer;
+  let advancedWithWheel = false;
+  let touchStart;
+
+  function canAdvance(target) {
+    if (document.body.dataset.ready !== "true" || !cue.getClientRects().length) {
+      return false;
+    }
+    if (!(target instanceof Element) || document.querySelector("dialog[open]") ||
+        target.closest("#sidebar, .table-scroll, input, select, textarea, [contenteditable]")) {
+      return false;
+    }
+    const page = document.scrollingElement;
+    return page.scrollHeight - page.clientHeight - page.scrollTop <= 3;
+  }
+
+  window.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey ||
+        Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+    // Wait for the trackpad's momentum to end before accepting another turn.
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => {
+      advancedWithWheel = false;
+      wheelDistance = 0;
+    }, 220);
+
+    if (event.deltaY <= 0) {
+      wheelDistance = 0;
+      return;
+    }
+    if (advancedWithWheel) {
+      event.preventDefault();
+      return;
+    }
+    if (!canAdvance(event.target)) {
+      wheelDistance = 0;
+      return;
+    }
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    wheelDistance += event.deltaY * unit;
+    if (wheelDistance < minimumDistance) return;
+
+    event.preventDefault();
+    advancedWithWheel = true;
+    cue.click();
+  }, { passive: false });
+
+  // A swipe that starts before the bottom should only scroll the current page.
+  window.addEventListener("touchstart", (event) => {
+    touchStart = event.touches.length === 1 && canAdvance(event.target)
+      ? event.touches[0]
+      : null;
+  }, { passive: true });
+  window.addEventListener("touchmove", (event) => {
+    if (!touchStart || event.touches.length !== 1 || !canAdvance(event.target)) return;
+    const { clientX, clientY } = event.touches[0];
+    if (touchStart.clientY - clientY > Math.abs(touchStart.clientX - clientX)) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+  window.addEventListener("touchend", (event) => {
+    const start = touchStart;
+    touchStart = null;
+    if (!start || event.touches.length || !canAdvance(event.target)) return;
+    const end = event.changedTouches[0];
+    const distance = start.clientY - end.clientY;
+    if (distance >= minimumDistance && distance > Math.abs(start.clientX - end.clientX)) {
+      cue.click();
+    }
+  }, { passive: true });
+  window.addEventListener("touchcancel", () => {
+    touchStart = null;
+  }, { passive: true });
 }
