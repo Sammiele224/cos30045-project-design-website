@@ -16,7 +16,7 @@ On desktop the sidebar opens from the left edge or menu button. When it opens, t
 
 The website uses Plus Jakarta Sans, a dark navy background and a white glasses mark alongside the N3RDS name. The design keeps chart titles and descriptions close to the plots and uses text and tables alongside colour-coded comparisons.
 
-The dashboard renders National burden, States and territories, Age and sex, Remoteness and Road users. It shows a status for the First Nations rate, ratio and age charts until their modules are integrated. The final website and verification details will be recorded after Mercury deployment.
+The dashboard renders all five chart chapters, including the First Nations rate, ratio and age comparisons in the Remoteness and First Nations chapter. The final website and verification details will be recorded after Mercury deployment.
 
 The sketch below records the layout proposed on 28 November 2026.
 

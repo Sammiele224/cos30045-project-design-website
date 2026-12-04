@@ -27,7 +27,7 @@ The Overview links to six questions. You can choose one from **Discover the stor
 | How did the national burden change? | Switch between indexed growth, admissions, population rates and recorded bed days. Compare endpoint changes and recorded days per admission. | `#national` |
 | Which states sit above the national rate? | Select a state and year in the heatmap to compare that jurisdiction with Australia on the linked timeline. | `#states` |
 | How do age and sex change the picture? | Change the year to compare admission-share pictograms and the all-sex age profile. Expand the paired bars to compare rates within each age band. | `#age` |
-| How do place and First Nations status differ? | Compare remoteness rates at the 2011 and 2021 endpoints or compare First Nations and non-Indigenous rates by remoteness in 2021. | `#first-nations` |
+| How do place and First Nations status differ? | Compare remoteness rates, annual First Nations and non-Indigenous rates, the rate ratio, and the optional age breakdown. | `#first-nations` |
 | Which road-user groups changed most? | Choose a jurisdiction and year to see admission shares and indexed rate trends for the four largest reported groups. | `#road-users` |
 | What does the decade tell us? | Read the follow-up checks proposed for hospital planners, regional road safety teams and local transport teams. | `#conclusion` |
 
@@ -64,6 +64,6 @@ For more detail, see the [website design](docs/website-design.md), [chart design
 
 The redesign was checked locally in Chromium and WebKit at desktop and phone widths. The checks covered chapter links, national measure switches, the linked state heatmap, age and road-user controls, remoteness comparisons, CSV load recovery and the About dialog.
 
-The First Nations rate, ratio and age chart module is on `main` from [PR #9](https://github.com/Sammiele224/cos30045-project-design-website/pull/9). These views will render once their module is registered in [`extensions.js`](assets/js/charts/extensions.js). The remoteness charts in that chapter are available.
+The Remoteness and First Nations chapter includes the endpoint comparisons, annual rates, the separate rate-ratio chart and the expandable age comparison. The national, state and First Nations chart modules are registered in [`extensions.js`](assets/js/charts/extensions.js).
 
 The final Mercury URL and tested revision will be recorded after deployment is verified. The portable KNIME run and participant usability sessions remain open. [Mercury release](https://cos30049projectbook.atlassian.net/browse/CD-83) · [Portable workflow check](https://cos30049projectbook.atlassian.net/browse/CD-94) · [Usability sessions](https://cos30049projectbook.atlassian.net/browse/CD-62)
