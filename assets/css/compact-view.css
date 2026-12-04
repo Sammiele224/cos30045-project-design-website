@@ -1,0 +1,412 @@
+/* Reserve real space for the sidebar instead of placing it over the story. */
+@media (min-width: 1000px) {
+  .guided-story .workspace {
+    padding: 12px 24px 6px;
+    max-width: none;
+  }
+  .has-reveal-nav .sidebar {
+    width: 292px;
+    top: 62px;
+    padding: 20px 16px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .navigation-open #dashboard-content {
+    margin-left: 296px;
+  }
+  .has-reveal-nav .brand {
+    font-size: 18px;
+    gap: 10px;
+  }
+  .has-reveal-nav .brand-symbol {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+  .has-reveal-nav .brand small {
+    font-size: 12px;
+    letter-spacing: 0;
+    margin-top: 5px;
+  }
+  .has-reveal-nav .side-divider {
+    margin: 20px 0 16px;
+    flex-shrink: 0;
+  }
+  .has-reveal-nav .nav-label {
+    margin: 0 10px 12px;
+  }
+  .has-reveal-nav .sidebar nav {
+    gap: 6px;
+  }
+  .has-reveal-nav .sidebar nav a {
+    padding: 9px 10px;
+    min-height: 48px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .has-reveal-nav .sidebar .nav-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+  .has-reveal-nav .sidebar-bottom {
+    padding-top: 20px;
+  }
+  .has-reveal-nav .source-card {
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+  .has-reveal-nav .source-card > svg,
+  .has-reveal-nav .source-card > strong,
+  .has-reveal-nav .source-card > p {
+    display: none;
+  }
+  .has-reveal-nav .source-card button {
+    min-height: 36px;
+    padding: 8px;
+    font-weight: 600;
+  }
+  .has-reveal-nav .sidebar-tools {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .has-reveal-nav .sidebar-tools button {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .has-reveal-nav .side-footer {
+    margin-top: 14px;
+    letter-spacing: 0.3px;
+  }
+}
+@media (max-width: 999px) {
+  .has-reveal-nav .sidebar {
+    display: none;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 14px;
+    padding: 16px;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    box-shadow: none;
+  }
+  .has-reveal-nav .sidebar.is-open {
+    display: flex;
+  }
+  .navigation-open .story-pagination {
+    position: static;
+  }
+}
+/* The story uses a little less space on laptop screens; details can still expand. */
+.compact-desktop .app-toolbar {
+  min-height: 38px;
+  padding: 2px 0;
+  margin-bottom: 10px;
+}
+.compact-desktop .chapter-menu {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+}
+.compact-desktop .toolbar-button,
+.compact-desktop .export-button {
+  min-height: 36px;
+  padding: 6px 10px;
+}
+.compact-desktop .story-panel {
+  padding: 14px 18px;
+}
+.compact-desktop .chapter-step {
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+.compact-desktop .chapter-question {
+  font-size: 26px;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.compact-desktop .finding-heading {
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.compact-desktop .chapter-intro {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.compact-desktop .how-to {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 3px 0 6px;
+}
+.compact-desktop .chart-card h3 {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.compact-desktop .chart-support {
+  margin-top: 3px;
+}
+.compact-desktop .chart-actions summary {
+  min-height: 26px;
+  padding: 4px 0;
+}
+.compact-desktop .source-note {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 1px;
+}
+.compact-desktop .source-note a {
+  min-height: 24px;
+}
+.compact-desktop .chart-caveat {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 6px 0;
+}
+.compact-desktop .takeaway {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 7px 0 3px;
+}
+.compact-desktop .transition {
+  line-height: 1.4;
+  margin: 3px 0 0;
+}
+.compact-desktop .national-grid {
+  gap: 20px;
+}
+.compact-desktop .national-context {
+  gap: 10px;
+  padding-left: 16px;
+}
+.compact-desktop .national-grid > .chart-card #trend-chart {
+  margin-top: 6px;
+}
+.compact-desktop .segmented {
+  margin: 8px 0 5px;
+}
+.compact-desktop .segmented button {
+  min-height: 32px;
+  padding: 5px 9px;
+}
+.compact-desktop .people-grid {
+  gap: 22px;
+}
+.compact-desktop .chapter-content {
+  position: relative;
+}
+.compact-desktop #age .part-controls {
+  top: 0;
+  right: 0;
+  width: 260px;
+  padding: 0;
+}
+.compact-desktop #age .finding-heading,
+.compact-desktop #age .chapter-intro {
+  padding-right: 280px;
+}
+.compact-desktop .sex-readout {
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 5px 0 2px;
+}
+.compact-desktop .detail-age {
+  margin-top: 8px;
+}
+.compact-desktop .detail-age > summary,
+.compact-desktop .secondary-view > summary {
+  min-height: 30px;
+  padding: 5px 0;
+  line-height: 1.5;
+}
+.compact-desktop .people-pair {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 18px;
+}
+.compact-desktop .fn-chart-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+}
+.compact-desktop .fn-chart-grid > div {
+  min-width: 0;
+}
+.compact-desktop .ratio-heading {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.compact-desktop .road-controls {
+  margin-bottom: 10px;
+  gap: 18px;
+}
+.compact-desktop .road-controls legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.compact-desktop .road-controls select {
+  min-height: 32px;
+}
+.compact-desktop .story-pagination {
+  padding: 8px 0 5px;
+  margin-top: 3px;
+}
+.compact-desktop .story-pagination button {
+  min-height: 36px;
+  padding: 6px 14px;
+}
+.compact-desktop .footer {
+  margin-top: 2px;
+  min-height: 24px;
+}
+.compact-desktop .footer button {
+  min-height: 24px;
+  padding: 2px 0;
+}
+.compact-desktop .overview-panel {
+  min-height: 0;
+}
+.compact-desktop .page-heading {
+  margin-bottom: 14px;
+}
+.compact-desktop .page-heading h1 {
+  font-size: 32px;
+}
+.compact-desktop .metrics {
+  margin-bottom: 12px;
+}
+.compact-desktop .metric {
+  padding: 14px 16px;
+}
+.compact-desktop .welcome {
+  padding: 20px 24px;
+  min-height: 0;
+}
+.compact-desktop .welcome h2 {
+  font-size: 24px;
+}
+.compact-desktop .welcome p:not(.eyebrow) {
+  font-size: 13px;
+}
+.compact-desktop .conclusion-grid {
+  margin: 14px 0;
+}
+/* Keep the data labels legible when the story is fitted to a shorter viewport. */
+.compact-desktop .plot svg text {
+  font-size: var(--fit-chart-font, 14px);
+}
+.compact-desktop .plot .sex-pictogram-percent {
+  font-size: var(--fit-chart-font, 14px) !important;
+}
+.fn-chart-grid > div {
+  min-width: 0;
+}
+/* The age control is anchored to its own heading block, including during animation. */
+@media (min-width: 1100px) {
+  #age .chapter-content {
+    position: relative;
+  }
+  #age .part-controls {
+    top: 0;
+    right: 0;
+  }
+}
+@media (forced-colors: active) {
+  .has-reveal-nav .sidebar {
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+
+/* Give the year sliders the same clear track and thumb in Safari and Chrome. */
+.guided-story input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.guided-story input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: #3b628d;
+}
+.guided-story input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  background: #75beff;
+  border: 1px solid #c3e3ff;
+  border-radius: 50%;
+}
+.guided-story input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: #3b628d;
+}
+.guided-story input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #75beff;
+  border: 1px solid #c3e3ff;
+  border-radius: 50%;
+}
+@media (forced-colors: active) {
+  .guided-story input[type="range"] {
+    appearance: auto;
+  }
+}
+
+/* Keep the age slider in normal flow so its hit area never covers a chart title. */
+.age-context-heading {
+  margin-bottom: 10px;
+}
+@media (min-width: 1100px) {
+  .age-context-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 20px;
+  }
+  #age .age-context-heading .part-controls {
+    position: static;
+    width: auto;
+    padding: 0;
+  }
+  #age .age-context-copy .finding-heading,
+  #age .age-context-copy .chapter-intro {
+    padding-right: 0;
+  }
+}
+.compact-desktop .age-context-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: 20px;
+  margin-bottom: 8px;
+}
+.compact-desktop #age .age-context-heading .part-controls {
+  position: static;
+  width: auto;
+}
+.compact-desktop #age .age-context-copy .finding-heading,
+.compact-desktop #age .age-context-copy .chapter-intro {
+  padding-right: 0;
+}
