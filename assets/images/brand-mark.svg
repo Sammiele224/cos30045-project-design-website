@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 83">
+  <g fill="none" stroke="#fff">
+    <circle cx="27" cy="27" r="20" stroke-width="4"/>
+    <circle cx="85" cy="27" r="20" stroke-width="4"/>
+    <circle cx="27" cy="27" r="15.5" stroke-width="2"/>
+    <circle cx="85" cy="27" r="15.5" stroke-width="2"/>
+    <path d="M2 27h5m98 0h5M47 25q9-10 18 0" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path fill="#fff" d="m22 28 9-4a5 5 0 0 1-9 4Zm68 0-9-4a5 5 0 0 0 9 4Z"/>
+  <g fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="900" text-anchor="middle">
+    <text x="22" y="65" transform="rotate(28 22 65)">N</text>
+    <text x="44" y="75" transform="rotate(12 44 75)">E</text>
+    <text x="68" y="75" transform="rotate(-12 68 75)">R</text>
+    <text x="90" y="65" transform="rotate(-28 90 65)">D</text>
+  </g>
+</svg>

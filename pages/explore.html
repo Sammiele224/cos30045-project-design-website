@@ -1,53 +1,95 @@
 <!doctype html>
+
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Planned charts for Australian road crash hospitalisation rates.">
-  <title>Explore data | Beyond the Crash</title>
-  <link rel="stylesheet" href="../assets/css/site.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header site-shell">
-    <a class="brand" href="../index.html">BEYOND THE CRASH<span>N3RDS · COS30045</span></a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="../index.html">Home</a>
-      <a href="explore.html" aria-current="page">Explore data</a>
-      <a href="method.html">Method &amp; sources</a>
-      <a href="team.html">Team</a>
-    </nav>
-  </header>
-
-  <main id="main" class="site-shell">
-    <section class="hero">
-      <p class="eyebrow">Explore data</p>
-      <h1>Explore the rates.</h1>
-      <p class="lead">Each chart will answer a different question. We will add the figures after checking the CSV files against our KNIME workflow. Rates are hospitalisations per 100,000 people.</p>
-    </section>
-
-    <section class="section" aria-labelledby="national-heading">
-      <h2 id="national-heading">01 · National trend</h2>
-      <div class="placeholder"><h3>Line chart placeholder</h3><p>Show annual national rates from 2011 to 2021 and the three-year average. Source: <code>rates_national_year.csv</code>. Keep the first and last average values missing where the source has no centred average.</p></div>
-    </section>
-    <section class="section" aria-labelledby="states-heading">
-      <h2 id="states-heading">02 · States and territories</h2>
-      <div class="placeholder"><h3>Ranked bar chart placeholder</h3><p>Compare the eight state and territory rates for a selected year, with the national rate as a reference. Source: <code>rates_state_year.csv</code>.</p></div>
-    </section>
-    <section class="section" aria-labelledby="age-heading">
-      <h2 id="age-heading">03 · Age and sex</h2>
-      <div class="placeholder"><h3>Heatmap placeholder</h3><p>Compare male and female rates across the seven age groups for a selected year. Show the exact value in each cell. Source: <code>rates_national_age_sex.csv</code>.</p></div>
-    </section>
-    <section class="section" aria-labelledby="first-nations-heading">
-      <h2 id="first-nations-heading">04 · First Nations comparison</h2>
-      <div class="placeholder"><h3>Rate-ratio area chart placeholder</h3><p>Show the First Nations rate divided by the non-Indigenous rate for each year. Mark 1.00 as equal rates and explain what values above 1.00 mean. Sources: <code>rates_first_nations_ratio.csv</code> and <code>rates_first_nations_year.csv</code>.</p></div>
-    </section>
-    <section class="section" aria-labelledby="remote-heading">
-      <h2 id="remote-heading">05 · Remoteness</h2>
-      <div class="placeholder"><h3>Grouped column chart placeholder</h3><p>Place First Nations and non-Indigenous rates side by side for Major Cities, Regional, and Remote areas. Include an exact-value table. Source: <code>rates_first_nations_remoteness.csv</code>.</p></div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="site-shell">N3RDS · COS30045 · <a href="method.html">How to read the data</a></div></footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta
+      content="Explore national trends, states, age, remoteness and road users in the interactive dark dashboard."
+      name="description"
+    />
+    <title>Explore data | Road Injuries in Australia</title>
+    <link href="../assets/css/site.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header site-shell">
+      <a class="brand" href="../index.html"
+        >ROAD INJURIES IN AUSTRALIA<span>N3RDS · COS30045</span></a
+      >
+      <nav aria-label="Main navigation" class="site-nav">
+        <a href="../index.html">Home</a>
+        <a aria-current="page" href="explore.html">Explore data</a>
+        <a href="method.html">Method &amp; sources</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </header>
+    <main class="site-shell" id="main">
+      <section class="hero">
+        <p class="eyebrow">Explore data</p>
+        <h1>Explore the rates.</h1>
+        <p class="lead">
+          Open a chapter in the dashboard. Its controls change that chart only.
+          Rates are hospitalisations per 100,000 people; counts, shares, indices
+          and ratios are labelled separately.
+        </p>
+      </section>
+      <section aria-labelledby="national-heading" class="section">
+        <h2 id="national-heading">National trend</h2>
+        <div class="card">
+          <p>
+            Compare indexed counts, rates and bed days, or switch to the
+            population rate with a centred three-year average.
+          </p>
+          <a href="../index.html#national">Open this chapter</a>
+        </div>
+      </section>
+      <section aria-labelledby="states-heading" class="section">
+        <h2 id="states-heading">States and territories</h2>
+        <div class="card">
+          <p>
+            Read each state relative to Australia across eleven years. Select a
+            heatmap cell to open its state and national timeline.
+          </p>
+          <a href="../index.html#states">Open this chapter</a>
+        </div>
+      </section>
+      <section aria-labelledby="age-heading" class="section">
+        <h2 id="age-heading">Age and sex</h2>
+        <div class="card">
+          <p>
+            Compare admission shares with person pictograms, read the overall
+            population rates, and explore the age profile. The detailed age/sex
+            bars remain expandable.
+          </p>
+          <a href="../index.html#age">Open this chapter</a>
+        </div>
+      </section>
+      <section aria-labelledby="first-nations-heading" class="section">
+        <h2 id="first-nations-heading">Remoteness and First Nations</h2>
+        <div class="card">
+          <p>
+            Compare remoteness with paired dots. Open First Nations annual
+            rates, the separate rate ratio and the age comparison.
+          </p>
+          <a href="../index.html#first-nations">Open this chapter</a>
+        </div>
+      </section>
+      <section aria-labelledby="remote-heading" class="section">
+        <h2 id="remote-heading">Road users</h2>
+        <div class="card">
+          <p>
+            Select a jurisdiction and year to compare reported hospitalisation
+            shares and indexed rate changes.
+          </p>
+          <a href="../index.html#road-users">Open this chapter</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="site-shell">
+        N3RDS · COS30045 · <a href="method.html">How to read the data</a>
+      </div>
+    </footer>
+  </body>
 </html>

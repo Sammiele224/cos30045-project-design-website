@@ -17,6 +17,22 @@ From the supplied prepared data:
 * `rates_first_nations_age.csv`
 * `rates_national_road_user.csv`
 * `rates_state_road_user.csv`
+The dashboard reads these ten supplied CSV tables without changing the source files:
+
+- `rates_first_nations_age.csv`
+- `rates_first_nations_ratio.csv`
+- `rates_first_nations_remoteness.csv`
+- `rates_first_nations_year.csv`
+- `rates_national_age_sex.csv`
+- `rates_national_remoteness.csv`
+- `rates_national_road_user.csv`
+- `rates_national_year.csv`
+- `rates_state_road_user.csv`
+- `rates_state_year.csv`
+
+Six tables come from the saved final KNIME export set. The additional national remoteness, First Nations age, national road-user and state road-user tables come from the supplied prepared data. This update does not rerun KNIME.
+
+Hospitalisation counts use BITRE’s September 2023 release, based on AIHW records. BITRE identifies ABS as its population source; the original extract and revision behind the supplied population tables remain unconfirmed. See `pages/method.html` for definitions and limitations. Missing and suppressed cells are not converted to zero.
 
 Hospitalisation counts come from BITRE's September 2023 release, based on AIHW records. BITRE names ABS as its population source; the exact extract and revision behind the supplied population figures is unconfirmed. Definitions and limitations are in `pages/method.html`.
 

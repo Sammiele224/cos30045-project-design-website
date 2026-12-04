@@ -1,52 +1,1116 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Starter pages for the N3RDS Australian road crash hospitalisation project.">
-  <title>Home | Beyond the Crash</title>
-  <link rel="stylesheet" href="assets/css/site.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header site-shell">
-    <a class="brand" href="index.html">BEYOND THE CRASH<span>N3RDS · COS30045</span></a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="pages/explore.html">Explore data</a>
-      <a href="pages/method.html">Method &amp; sources</a>
-      <a href="pages/team.html">Team</a>
-    </nav>
-  </header>
 
-  <main id="main" class="site-shell">
-    <section class="hero">
-      <p class="eyebrow">Project starter</p>
-      <h1>What happens after a road crash?</h1>
-      <p class="lead">We're looking at who is hospitalised after road crashes in Australia, and how rates differ by year, place, and group. We're building the charts from our KNIME data.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="pages/explore.html">Explore the planned charts</a>
-        <a class="button" href="pages/method.html">Read the method plan</a>
+<html data-theme="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#070e27" name="theme-color" />
+    <meta
+      content="Explore Australian road hospitalisation rates by year, state, age, sex and First Nations status."
+      name="description"
+    />
+    <title>N3RDS · Road Injuries in Australia</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/dashboard.css?v=20261204b" rel="stylesheet" />
+    <script defer="" src="assets/vendor/d3.min.js?v=20261204b"></script>
+    <link href="assets/css/dashboard-feedback.css?v=20261204b" rel="stylesheet" />
+    <link href="assets/css/guided-story.css?v=20261204b" rel="stylesheet" />
+    <link href="assets/images/brand-mark.svg?v=20261204b" rel="icon" type="image/svg+xml" />
+    <link href="assets/css/compact-view.css?v=20261204b" rel="stylesheet" />
+    <link href="assets/css/story-polish.css?v=20261204e" rel="stylesheet" />
+  </head>
+  <body class="no-js">
+    <a class="skip-link" href="#main">Skip to charts</a>
+    <div aria-hidden="true" class="sidebar-reveal"></div>
+    <main class="workspace" id="main">
+      <header class="app-toolbar">
+        <div class="toolbar-start">
+          <button
+            aria-controls="sidebar"
+            aria-expanded="false"
+            aria-label="Open chapter menu"
+            class="icon-button chapter-menu"
+            id="menu-toggle"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+          <p aria-live="off" id="chapter-position">Overview</p>
+        </div>
+        <div class="toolbar-actions">
+          <button
+            aria-label="About the data"
+            class="toolbar-button"
+            data-dialog="method-dialog"
+            data-open-method=""
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 11v6m0-10v1"></path>
+            </svg>
+            <span>About the data</span></button
+          ><button
+            class="export-button"
+            data-dialog="method-dialog"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"></path></svg
+            ><span>Download data</span>
+          </button>
+        </div>
+      </header>
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview">
+          <img alt="" class="brand-symbol" src="assets/images/brand-mark.svg?v=20261204b" width="48" height="48" />
+          <span class="brand-type">
+            <span class="brand-title">N3RDS</span>
+            <small>Road Injuries in Australia</small>
+          </span>
+        </a>
+        <div class="side-divider"></div>
+        <nav aria-label="Dashboard views" class="contents">
+          <a aria-current="page" data-view="overview" href="#overview"
+            ><span class="nav-icon"
+              ><svg aria-hidden="true" viewbox="0 0 24 24">
+                <rect height="7" rx="1" width="7" x="3" y="3"></rect>
+                <rect height="7" rx="1" width="7" x="14" y="3"></rect>
+                <rect height="7" rx="1" width="7" x="3" y="14"></rect>
+                <rect
+                  height="7"
+                  rx="1"
+                  width="7"
+                  x="14"
+                  y="14"
+                ></rect></svg></span
+            >Overview</a
+          ><a data-view="national" href="#national"
+            ><span class="nav-icon"
+              ><svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M3 3v18h18M6 15l4-5 4 3 7-8"></path></svg></span
+            >National trend</a
+          ><a data-view="states" href="#states"
+            ><span class="nav-icon"
+              ><svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M4 6h13M4 12h17M4 18h9"></path></svg></span
+            >States &amp; territories</a
+          ><a data-view="age" href="#age"
+            ><span class="nav-icon"
+              ><svg aria-hidden="true" viewbox="0 0 24 24">
+                <circle cx="8" cy="7" r="3"></circle>
+                <path
+                  d="M2 21v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 5 5v2"
+                ></path></svg></span
+            >Age &amp; sex</a
+          ><a data-view="first-nations" href="#first-nations"
+            ><span class="nav-icon"
+              ><svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M3 19l5-6 5 3 8-11M3 21h18"></path></svg></span
+            >Remoteness &amp; First Nations</a
+          >
+          <a data-view="road-users" href="#road-users"
+            ><span class="nav-icon"
+              ><svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M3 18h18M6 18V9h4v9m4 0V5h4v13"></path></svg></span
+            >Road users</a
+          ><a data-view="conclusion" href="#conclusion"
+            ><span class="nav-icon"
+              ><svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M4 5h16M4 12h16M4 19h10"></path></svg></span
+            >Takeaways</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="source-card">
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 11v6m0-10v1"></path></svg
+            ><strong>Understand the numbers</strong>
+            <p>A quick guide to rates, sources and limitations.</p>
+            <button
+              data-dialog="method-dialog"
+              data-open-method=""
+              type="button"
+            >
+              About the data
+            </button>
+            <div class="sidebar-tools">
+              <button data-dialog="help-dialog" type="button">How to use</button
+              ><button data-dialog="display-dialog" type="button">
+                Display options
+              </button>
+            </div>
+          </div>
+          <span class="side-footer">BITRE DATA · 2011–2021</span>
+        </div>
+      </aside>
+      <div class="loading" id="load-status" role="status">
+        Loading the figures…
       </div>
-    </section>
-
-    <section class="section" aria-labelledby="pages-heading">
-      <h2 id="pages-heading">Start here</h2>
-      <p class="section-heading">The charts, source notes, and team details will live on these pages.</p>
-      <div class="card-grid">
-        <article class="card"><span class="tag">01 · Charts</span><h3>Explore data</h3><p>See where the national, state, age, First Nations, and remoteness charts will go.</p><a href="pages/explore.html">Open chart placeholders →</a></article>
-        <article class="card"><span class="tag">02 · Data</span><h3>Method &amp; sources</h3><p>See what we need to record about the source data and KNIME steps.</p><a href="pages/method.html">Open method page →</a></article>
-        <article class="card"><span class="tag">03 · People</span><h3>Team</h3><p>Add our names and agree who will work on each part.</p><a href="pages/team.html">Open team page →</a></article>
+      <noscript
+        ><section class="notice">
+          <h2>Read the national figures without JavaScript</h2>
+          <p>
+            Interactive charts need JavaScript. This table and the source
+            downloads remain available:
+            <a download="" href="data/processed/rates_national_year.csv"
+              >national CSV</a
+            >
+            and <a href="pages/method.html">source notes</a>.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Australia: hospitalisations and crude population rate
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Year</th>
+                  <th scope="col">Admissions</th>
+                  <th scope="col">Rate per 100,000</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">2011</th>
+                  <td>34,033</td>
+                  <td>152.34</td>
+                </tr>
+                <tr>
+                  <th scope="row">2012</th>
+                  <td>34,024</td>
+                  <td>149.66</td>
+                </tr>
+                <tr>
+                  <th scope="row">2013</th>
+                  <td>35,001</td>
+                  <td>151.34</td>
+                </tr>
+                <tr>
+                  <th scope="row">2014</th>
+                  <td>35,515</td>
+                  <td>151.28</td>
+                </tr>
+                <tr>
+                  <th scope="row">2015</th>
+                  <td>37,082</td>
+                  <td>155.70</td>
+                </tr>
+                <tr>
+                  <th scope="row">2016</th>
+                  <td>38,963</td>
+                  <td>161.06</td>
+                </tr>
+                <tr>
+                  <th scope="row">2017</th>
+                  <td>39,339</td>
+                  <td>159.96</td>
+                </tr>
+                <tr>
+                  <th scope="row">2018</th>
+                  <td>39,590</td>
+                  <td>158.59</td>
+                </tr>
+                <tr>
+                  <th scope="row">2019</th>
+                  <td>39,866</td>
+                  <td>157.36</td>
+                </tr>
+                <tr>
+                  <th scope="row">2020</th>
+                  <td>37,966</td>
+                  <td>148.02</td>
+                </tr>
+                <tr>
+                  <th scope="row">2021</th>
+                  <td>39,505</td>
+                  <td>153.80</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section></noscript
+      >
+      <div class="error" hidden id="startup-error" role="alert">
+        <strong>The dashboard could not start.</strong>
+        <p>Reload the page to try again, or open the <a href="pages/method.html">source notes</a>.</p>
+        <button id="retry-startup" type="button">Reload page</button>
       </div>
-    </section>
+      <div class="error" hidden="" id="data-error" role="alert">
+        <strong>The data could not load.</strong>
+        <p>Please try again.</p>
+        <button id="retry-data" type="button">Reload data</button>
+      </div>
+      <div hidden="" id="dashboard-content">
+        <div class="story-stage story-body" id="story-stage">
+          <section
+            aria-labelledby="overview-heading"
+            class="overview-panel"
+            data-chapter=""
+            id="overview"
+          >
+            <div class="page-heading">
+              <div>
+                <h1 id="overview-heading">
+                  Admissions rose. The population rate barely changed.
+                </h1>
+                <p>
+                  Compare Australia’s road crash hospitalisations across places and
+                  groups from 2011 to 2021, and see where a closer look may help.
+                </p>
+              </div>
+            </div>
+            <section
+              aria-label="National figures for the selected year"
+              class="metrics"
+            >
+              <article class="metric">
+                <div>
+                  <p>Hospitalised injuries</p>
+                  <strong id="metric-count">39,505</strong
+                  ><small
+                    >Australia · <span class="live-year">2021</span></small
+                  >
+                </div>
+                <span class="metric-icon"
+                  ><svg aria-hidden="true" viewbox="0 0 24 24">
+                    <path
+                      d="m7 2-4 20m14-20 4 20M12 3v4m0 4v3m0 4v3"
+                    ></path></svg
+                ></span>
+              </article>
+              <article class="metric">
+                <div>
+                  <p>Per 100,000 people</p>
+                  <strong id="metric-rate">153.80</strong
+                  ><small id="rate-context">National population rate</small>
+                </div>
+                <span class="metric-icon"
+                  ><svg aria-hidden="true" viewbox="0 0 24 24">
+                    <path d="M3 3v18h18M6 15l4-5 4 3 7-8"></path></svg
+                ></span>
+              </article>
+              <article class="metric">
+                <div>
+                  <p>Highest state rate</p>
+                  <strong id="metric-state">NT <span>286.12</span></strong
+                  ><small id="state-context">Per 100,000 people</small>
+                </div>
+                <span class="metric-icon"
+                  ><svg aria-hidden="true" viewbox="0 0 24 24">
+                    <path d="M4 6h13M4 12h17M4 18h9"></path></svg
+                ></span>
+              </article>
+              <article class="metric">
+                <div>
+                  <p>First Nations rate ratio</p>
+                  <strong id="metric-ratio">1.52<span>×</span></strong
+                  ><small id="ratio-context"
+                    >Compared with Non-Indigenous</small
+                  >
+                </div>
+                <span class="metric-icon purple"
+                  ><svg aria-hidden="true" viewbox="0 0 24 24">
+                    <path d="M3 19l5-6 5 3 8-11M3 21h18"></path></svg
+                ></span>
+              </article>
+            </section>
+            <section class="welcome" id="welcome">
+              <div>
+                <h2>The average hides different experiences.</h2>
+                <p>
+                  Admissions rose with the population. Between 2011 and 2021,
+                  admissions rose 16.1% and the rate per 100,000 rose 1.0%.
+                  Compare the people and places behind that average.
+                </p>
+                <a href="#national">Explore the national trend</a>
+              </div>
+              <div aria-hidden="true" class="welcome-art">
+                <svg viewbox="0 0 460 220">
+                  <defs>
+                    <lineargradient id="road-glow" x1="0" x2="1" y1="1" y2="0">
+                      <stop stop-color="#0075ff" stop-opacity="0"></stop>
+                      <stop
+                        offset=".65"
+                        stop-color="#29b4ff"
+                        stop-opacity=".9"
+                      ></stop>
+                      <stop offset="1" stop-color="#9e94ff"></stop>
+                    </lineargradient>
+                  </defs>
+                  <path
+                    d="M0 240C80 80 190 220 255 115S350 130 440-40"
+                    fill="none"
+                    opacity=".16"
+                    stroke="url(#road-glow)"
+                    stroke-width="75"
+                  ></path>
+                  <path
+                    d="M0 240C80 80 190 220 255 115S350 130 440-40"
+                    fill="none"
+                    stroke="url(#road-glow)"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M20 260C100 100 210 240 275 135S370 150 460-20"
+                    fill="none"
+                    stroke="url(#road-glow)"
+                    class="road-lane"
+                    stroke-dasharray="12 12"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M-20 220C60 60 170 200 235 95S330 110 420-60"
+                    fill="none"
+                    stroke="url(#road-glow)"
+                    stroke-width="2"
+                  ></path>
+                </svg>
+                <div class="art-caption">
+                  <span>11</span>
+                  <p>YEARS OF DATA<br />ONE BIGGER PICTURE</p>
+                </div>
+              </div>
+              <div class="welcome-insight">
+                <span class="tiny-label">CHANGE FROM 2011</span>
+                <div class="comparison-stat">
+                  <span>Hospitalisations</span
+                  ><strong id="change-count">+16.1%</strong>
+                </div>
+                <div class="comparison-stat">
+                  <span>Population rate</span
+                  ><strong id="change-value">+1.0%</strong>
+                </div>
+                <div class="comparison-stat">
+                  <span>Recorded bed days</span
+                  ><strong id="change-beds">+28.6%</strong>
+                </div>
+                <p>Change across 2011–2021</p>
+                <span class="insight-foot"
+                  >Bed-day counting changed in 2015–16.</span
+                >
+              </div>
+            </section>
+            <section class="question-index" aria-labelledby="question-index-title">
+              <h2 id="question-index-title">Discover the story</h2>
+              <ol class="question-links">
+                <li><a href="#national">How did the national burden change?</a></li>
+                <li><a href="#states">Which states sit above the national rate?</a></li>
+                <li><a href="#age">How do age and sex change the picture?</a></li>
+                <li><a href="#first-nations">How do place and First Nations status differ?</a></li>
+                <li><a href="#road-users">Which road-user groups changed most?</a></li>
+                <li><a href="#conclusion">What does the decade tell us?</a></li>
+              </ol>
+              <a class="start-story" href="#national">Start the story</a>
+            </section>
+          </section>
+          <section
+            aria-labelledby="national-question"
+            class="panel full story-panel"
+            data-chapter=""
+            id="national"
+          >
+            <p class="chapter-step">Part 1 of 6</p>
+            <h2 class="chapter-question" id="national-question" tabindex="-1">
+              How did the national burden change?
+            </h2>
+            <div class="chapter-content">
+              <h3 class="finding-heading" id="national-heading">
+                Admissions rose 16%; the population rate rose just 1%.
+              </h3>
+              <p class="chapter-intro">
+                Population grew about 15%, close to the rise in admissions.
+                Recorded bed days rose faster: 29%.
+              </p>
+              <div class="national-grid">
+                <article class="chart-card">
+                  <h3 id="trend-title">Bed days rose fastest</h3>
+                  <p class="how-to" id="trend-how">
+                    Start at 100 in 2011. A line ending at 129 means a 29%
+                    increase, regardless of its original unit.
+                  </p>
+                  <fieldset class="segmented" data-controls="" disabled="">
+                    <legend class="sr-only">
+                      Measure shown in the national trend
+                    </legend>
+                    <button
+                      aria-pressed="true"
+                      data-trend="growth"
+                      type="button"
+                    >
+                      Compare growth</button
+                    ><button
+                      aria-pressed="false"
+                      data-trend="rate"
+                      type="button"
+                    >
+                      Population rate</button
+                    ><button
+                      aria-pressed="false"
+                      data-trend="count"
+                      type="button"
+                    >
+                      Admissions</button
+                    ><button
+                      aria-pressed="false"
+                      data-trend="beds"
+                      type="button"
+                    >
+                      Bed days
+                    </button>
+                  </fieldset>
+                  <div class="plot" id="trend-chart">
+                    <p class="chart-loading">Loading chart…</p>
+                  </div>
+                  <p class="chart-caveat">
+                    Bed-day counting changed in 2015–16; the increase does not
+                    establish longer stays. These data cannot explain the 2020
+                    dip.
+                  </p>
+                  <div class="chart-support" id="trend-support"></div>
+                </article>
+                <div class="national-context">
+                  <article class="chart-card mini-chart">
+                    <h3>What grew most?</h3>
+                    <p class="how-to">Change from 2011 to 2021, in percent.</p>
+                    <div class="plot" id="growth-chart"></div>
+                    <div class="chart-support" id="growth-support"></div>
+                  </article>
+                  <article class="chart-card mini-chart">
+                    <h3>Recorded days per admission</h3>
+                    <div class="plot" id="stay-chart"></div>
+                    <div class="chart-support" id="stay-support"></div>
+                  </article>
+                </div>
+              </div>
+              <p class="takeaway">
+                <strong>What this means</strong> The rate stayed near its
+                starting point while admissions grew.
+              </p>
+              <p class="transition">
+                Next, compare the states behind that average.
+              </p>
+            </div>
+          </section>
+          <section
+            aria-labelledby="states-question"
+            class="panel full story-panel"
+            data-chapter=""
+            id="states"
+          >
+            <p class="chapter-step">Part 2 of 6</p>
+            <h2 class="chapter-question" id="states-question" tabindex="-1">
+              Which states sit above the national rate?
+            </h2>
+            <div class="chapter-content">
+              <h3 class="finding-heading" id="states-heading">
+                The Northern Territory had the highest recorded rate in every
+                year.
+              </h3>
+              <p class="chapter-intro">
+                In 2020, its rate was 2.1 times Australia’s. Select a heatmap
+                cell to open that state’s timeline.
+              </p>
+              <div class="chart-pair state-pair">
+                <article class="chart-card">
+                  <h3>Differences persist across the decade</h3>
+                  <p class="how-to">
+                    Each cell shows a state-to-national ratio. Blue is below 1;
+                    red is above. Select a cell to compare timelines.
+                  </p>
+                  <div class="heatmap-scroll">
+                    <div class="plot" id="states-chart">
+                      <p class="chart-loading">Loading chart…</p>
+                    </div>
+                  </div>
+                  <p class="chart-key">
+                    0.5× or lower
+                    <span aria-hidden="true" class="heatmap-key"></span> 2× or
+                    higher
+                  </p>
+                  <div class="chart-support" id="states-support"></div>
+                </article>
+                <article class="chart-card" id="linked-state-card">
+                  <h3 id="state-trend-title">
+                    Northern Territory remains above Australia
+                  </h3>
+                  <p class="comparison-readout" id="state-readout">
+                    2021 · NT 286.1 · Australia 153.8 per 100,000
+                  </p>
+                  <div class="plot" id="state-trend-chart">
+                    <p class="chart-loading">Loading chart…</p>
+                  </div>
+                  <div class="chart-support" id="state-trend-support"></div>
+                </article>
+              </div>
+              <p class="chart-caveat">
+                Dashed cells flag admission-policy breaks: Victoria before 2012
+                and NSW from 2017. Comparisons across these breaks need care.
+              </p>
+              <p class="takeaway">
+                <strong>What this means</strong> A population rate gives a
+                different comparison from admission counts in a large state.
+              </p>
+              <p class="transition">
+                Place is one part of the pattern. Age and sex reveal another.
+              </p>
+            </div>
+          </section>
+          <section
+            aria-labelledby="age-question"
+            class="panel full story-panel"
+            data-chapter=""
+            id="age"
+          >
+            <p class="chapter-step">Part 3 of 6</p>
+            <h2 class="chapter-question" id="age-question" tabindex="-1">
+              How do age and sex change the picture?
+            </h2>
+            <div class="chapter-content">
+              <div class="age-context-heading">
+                <div class="age-context-copy">
+                  <h3 class="finding-heading" id="age-heading">
+                    Men aged 17–25 had the highest rate in 2021.
+                  </h3>
+                  <p class="chapter-intro">
+                    Compare admission shares and population rates, then explore
+                    the age profile.
+                  </p>
+                </div>
+                <div class="part-controls">
+                  <p class="how-to">
+                    Change the year to update every view in this question.
+                  </p>
+                  <fieldset class="year-control" data-controls="" disabled="">
+                    <legend class="sr-only">Year for age and sex only</legend>
+                    <label for="age-year"
+                      >Year
+                      <output for="age-year" id="age-year-value"
+                        >2021</output
+                      ></label
+                    ><input
+                      aria-describedby="age-question"
+                      id="age-year"
+                      max="2021"
+                      min="2011"
+                      step="1"
+                      type="range"
+                      value="2021"
+                    />
+                  </fieldset>
+                </div>
+              </div>
 
-    <section class="section" aria-labelledby="home-next">
-      <h2 id="home-next">Next to add</h2>
-      <div class="placeholder"><h3>One finding from the data</h3><p>Add a number we have checked in KNIME. Say which year it covers and give the rate per 100,000 people.</p></div>
-      <div class="placeholder"><h3>Featured chart</h3><p>Choose the chart that best introduces the project. Add a short explanation and a table of its exact values.</p></div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="site-shell">N3RDS · COS30045 · Australian road crash hospitalisation rates</div></footer>
-</body>
+              <div class="people-grid">
+                <article class="chart-card sex-summary">
+                  <h3>How are admissions divided by sex?</h3>
+                  <p class="how-to">
+                    Coloured people show each group’s share of all admissions.
+                    Grey people show the rest.
+                  </p>
+                  <div class="plot" id="sex-pictogram-chart"></div>
+                  <p class="sex-readout" id="sex-readout"></p>
+                  <div class="chart-support" id="sex-support"></div>
+                </article>
+                <article class="chart-card age-profile">
+                  <h3>Where do the age groups sit?</h3>
+                  <p class="how-to">
+                    All sexes combined. Compare rates, not population size.
+                  </p>
+                  <div class="plot" id="age-profile-chart"></div>
+                  <div class="chart-support" id="age-profile-support"></div>
+                </article>
+              </div>
+              <details class="detail-age" id="age-detail">
+                <summary>Compare Male and Female in every age group</summary>
+                <article class="chart-card">
+                  <h3 id="age-title">
+                    The difference is visible across the age groups
+                  </h3>
+                  <p class="how-to" id="age-how">
+                    Men are left; women are right. Bar length shows
+                    hospitalisations per 100,000 in each group.
+                  </p>
+                  <div class="plot" id="age-chart">
+                    <p class="chart-loading">Loading chart…</p>
+                  </div>
+                  <div class="chart-support" id="age-support"></div>
+                </article>
+              </details>
+              <p class="takeaway" id="age-takeaway">
+                <strong>What this means</strong> In 2021, the male rate for ages
+                17–25 was 356.4, compared with 201.5 for females of the same
+                age.
+              </p>
+              <p class="transition">
+                Next, compare remoteness and First Nations status. These
+                separate aggregate tables do not describe the same individuals.
+              </p>
+            </div>
+          </section>
+          <section
+            aria-labelledby="first-nations-question"
+            class="panel full story-panel"
+            data-chapter=""
+            id="first-nations"
+          >
+            <p class="chapter-step">Part 4 of 6</p>
+            <h2
+              class="chapter-question"
+              id="first-nations-question"
+              tabindex="-1"
+            >
+              How do place and First Nations status differ?
+            </h2>
+            <div class="chapter-content">
+              <h3 class="finding-heading" id="place-heading">
+                Remote rates were higher. First Nations rates rose 56%.
+              </h3>
+              <p class="chapter-intro">
+                In 2021: 142 per 100,000 in major cities, 172 regionally and 225
+                remotely. First Nations rates rose over the decade;
+                non-Indigenous rates stayed near their starting point.
+              </p>
+              <div class="chart-pair people-pair">
+                <article class="chart-card">
+                  <h3 id="remote-title">
+                    Remoteness rates changed differently over time
+                  </h3>
+                  <fieldset class="segmented" data-controls="" disabled="">
+                    <legend class="sr-only">
+                      Comparison shown for remoteness
+                    </legend>
+                    <button
+                      aria-pressed="true"
+                      data-remote="change"
+                      type="button"
+                    >
+                      2011 to 2021</button
+                    ><button
+                      aria-pressed="false"
+                      data-remote="gap"
+                      type="button"
+                    >
+                      Groups in 2021
+                    </button>
+                  </fieldset>
+                  <p class="how-to" id="remote-how">
+                    Each line joins two rates. Read the labels to compare the
+                    endpoints; line length is a difference, not a count.
+                  </p>
+                  <div class="plot" id="remote-chart">
+                    <p class="chart-loading">Loading chart…</p>
+                  </div>
+                  <div class="chart-support" id="remote-support"></div>
+                </article>
+                <details
+                  class="secondary-view comparison-panel"
+                  id="fn-comparison"
+                >
+                  <summary>Follow the First Nations rate comparison</summary>
+                  <article class="chart-card">
+                    <div class="fn-chart-grid">
+                      <div class="fn-rate-panel">
+                        <h3>First Nations rates rose</h3>
+                        <p class="how-to">
+                          Rates per 100,000; both groups use the same scale.
+                        </p>
+                        <div class="plot" id="fn-chart">
+                          <p class="chart-loading">Loading chart…</p>
+                        </div>
+                        <div class="chart-support" id="fn-support"></div>
+                      </div>
+                      <div class="fn-ratio-panel">
+                        <h4 class="ratio-heading">
+                          The rate ratio reached 1.52 in 2021
+                        </h4>
+                        <div class="plot ratio-plot" id="ratio-chart">
+                          <p class="chart-loading">Loading chart…</p>
+                        </div>
+                        <div class="chart-support" id="ratio-support"></div>
+                      </div>
+                    </div>
+                  </article>
+                </details>
+              </div>
+              <p class="chart-caveat">
+                Identification can change; population structures differ. These
+                crude rates do not establish causes.
+              </p>
+              <details class="secondary-view" id="fn-age-comparison">
+                <summary>
+                  Compare First Nations and non-Indigenous rates by age in 2021
+                </summary>
+                <article class="chart-card">
+                  <h3>Non-Indigenous rates were higher only at 65+</h3>
+                  <p class="how-to">
+                    Paired bars compare the groups within each age band. This
+                    source uses a single 65+ band.
+                  </p>
+                  <div class="plot" id="fn-age-chart"></div>
+                  <div class="chart-support" id="fn-age-support"></div>
+                </article>
+              </details>
+              <p class="takeaway">
+                <strong>What this means</strong> One average hides differences
+                between groups; these descriptive comparisons cannot explain
+                their causes.
+              </p>
+              <p class="transition">
+                There is one more part of the story: what people were doing on
+                the road when the injury happened.
+              </p>
+            </div>
+          </section>
+          <section
+            aria-labelledby="road-users-question"
+            class="panel full story-panel"
+            data-chapter=""
+            id="road-users"
+          >
+            <p class="chapter-step">Part 5 of 6</p>
+            <h2 class="chapter-question" id="road-users-question" tabindex="-1">
+              Which road-user groups changed most?
+            </h2>
+            <div class="chapter-content">
+              <h3 class="finding-heading" id="road-heading">
+                Pedal-cyclist rates rose 32%, while pedestrian rates fell 26%.
+              </h3>
+              <p class="chapter-intro">
+                Cyclists had the largest national rate increase. The four
+                largest groups below share one scale; admission shares are a
+                separate comparison.
+              </p>
+              <fieldset class="road-controls" data-controls="" disabled="">
+                <legend>Explore road users</legend>
+                <label for="road-jurisdiction"
+                  >Jurisdiction<select id="road-jurisdiction">
+                    <option value="Australia">Australia</option>
+                    <option value="ACT">ACT</option>
+                    <option value="NSW">New South Wales</option>
+                    <option value="NT">Northern Territory</option>
+                    <option value="Qld">Queensland</option>
+                    <option value="SA">South Australia</option>
+                    <option value="Tas">Tasmania</option>
+                    <option value="Vic">Victoria</option>
+                    <option value="WA">Western Australia</option>
+                  </select></label
+                >
+                <div class="year-control">
+                  <label for="road-year"
+                    >Year marker for road users
+                    <output for="road-year" id="road-year-value"
+                      >2021</output
+                    ></label
+                  ><input
+                    id="road-year"
+                    max="2021"
+                    min="2011"
+                    step="1"
+                    type="range"
+                    value="2021"
+                  />
+                </div>
+              </fieldset>
+              <div class="chart-pair road-pair">
+                <details
+                  class="secondary-view comparison-panel"
+                  id="road-share-comparison"
+                >
+                  <summary>Compare shares of hospital admissions</summary>
+                  <article class="chart-card">
+                    <h3 id="road-share-title">
+                      Car occupants account for the largest share of admissions
+                    </h3>
+                    <p class="how-to">
+                      Share of all recorded admissions in the selected
+                      jurisdiction and year. Missing or suppressed groups are
+                      not zero.
+                    </p>
+                    <div class="plot" id="road-share-chart">
+                      <p class="chart-loading">Loading chart…</p>
+                    </div>
+                    <div class="chart-support" id="road-share-support"></div>
+                  </article>
+                </details>
+                <article class="chart-card">
+                  <h3 id="road-growth-title">
+                    Growth differs between road-user groups
+                  </h3>
+                  <p class="how-to">
+                    The small charts share one scale. 2011 = 100; 132 means a
+                    32% rate increase. The marker follows the selected year.
+                  </p>
+                  <div class="plot" id="road-growth-chart">
+                    <p class="chart-loading">Loading chart…</p>
+                  </div>
+                  <div class="chart-support" id="road-growth-support"></div>
+                </article>
+              </div>
+              <p class="chart-caveat">
+                Rates use residents, not cyclists, drivers or trips. Missing
+                values stay missing. National categories are combined to match
+                states.
+              </p>
+              <p class="takeaway">
+                <strong>What this means</strong> Fastest growth and largest
+                share tell different stories. Population rates do not measure
+                risk per journey.
+              </p>
+              <p class="transition">
+                These comparisons lead back to the opening number, with a fuller
+                picture of what it leaves out.
+              </p>
+            </div>
+          </section>
+          <section
+            aria-labelledby="conclusion-question"
+            class="panel full story-panel"
+            data-chapter=""
+            id="conclusion"
+          >
+            <p class="chapter-step">Part 6 of 6</p>
+            <h2 class="chapter-question" id="conclusion-question" tabindex="-1">
+              What does the decade tell us?
+            </h2>
+            <div class="chapter-content">
+              <h3 class="finding-heading" id="conclusion-heading">
+                Recommendations for road safety and hospital planning
+              </h3>
+              <p class="chapter-intro">
+                Australia recorded more road crash admissions even though the
+                national rate barely changed. Here’s what hospital planners
+                and road safety teams can check next.
+              </p>
+              <div class="conclusion-grid">
+                <article>
+                  <h4>Plan for hospital demand</h4>
+                  <p>
+                    Annual admissions rose from 34,033 to 39,505 between 2011
+                    and 2021, while the rate stayed near 153 per 100,000 people.
+                  </p>
+                  <p>
+                    <b>Hospital planners</b> can use recent admission counts and
+                    bed occupancy to review staffing and bed capacity. Check the
+                    2015–16 change in bed-day counting before comparing bed use
+                    across the decade.
+                  </p>
+                </article>
+                <article>
+                  <h4>Look closer at remote areas</h4>
+                  <p>
+                    In 2021, remote areas recorded about 225 admissions per
+                    100,000 residents, compared with 142 in major cities.
+                    In a separate comparison, the recorded First Nations rate
+                    was 1.52 times the non-Indigenous rate.
+                  </p>
+                  <p>
+                    <b>Regional road safety teams</b> can compare recent crash
+                    locations and hospital data to identify areas for review,
+                    and work with local First Nations organisations when
+                    interpreting the First Nations figures.
+                  </p>
+                </article>
+                <article>
+                  <h4>Investigate the rise in cyclist admissions</h4>
+                  <p>
+                    From 2011 to 2021, the pedal-cyclist admission rate rose
+                    about 32% while the pedestrian rate fell about 26%. Both
+                    rates are measured per 100,000 residents.
+                  </p>
+                  <p>
+                    <b>Local transport teams</b> can compare where cycling
+                    injuries occurred with how much people cycle on those
+                    routes. That gives teams a better basis for choosing routes
+                    to inspect.
+                  </p>
+                </article>
+              </div>
+              <p class="chart-caveat">
+                Rates are crude, not adjusted for age or travel exposure.
+                Hospitalisations are not necessarily unique people. Victoria’s
+                2012 and NSW’s 2017 changes affect comparisons. This snapshot
+                ends in 2021.
+              </p>
+            </div>
+          </section>
+        </div>
+        <nav aria-label="Story questions" class="story-pagination" hidden>
+          <button id="story-prev" type="button">
+            <span class="direction-arrow" aria-hidden="true">←</span>
+            <span class="direction-label">Previous</span>
+          </button>
+          <button aria-label="Continue to the next question" id="story-cue" type="button">
+            <span class="down-mark" aria-hidden="true"></span>
+            <span class="down-mark" aria-hidden="true"></span>
+          </button>
+          <button id="story-next" type="button">
+            <span class="direction-label">Next question</span>
+            <span class="direction-arrow" aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </main>
+    <dialog aria-labelledby="method-title" id="method-dialog">
+      <div class="dialog-heading">
+        <h2 id="method-title">About these numbers</h2>
+        <button
+          aria-label="Close data notes"
+          data-close-dialog=""
+          id="close-method"
+          type="button"
+        >
+          <span class="close-mark" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p>
+        Australian road traffic hospitalisations from 2011 to 2021, using
+        BITRE’s September 2023 release and prepared population tables supplied
+        with the project.
+      </p>
+      <h3>How to read the charts</h3>
+      <p>
+        Rates are hospitalisations divided by population, multiplied by 100,000.
+        They are crude rates, with no adjustment for age structure or road
+        travel exposure.
+      </p>
+      <p>
+        The three-year rate average is centred; its endpoints are unavailable.
+        Victoria changed admission criteria in 2012 and NSW in 2017. First
+        Nations identification may be incomplete. Remoteness describes usual
+        residence. Missing and suppressed values stay missing. Bed-day counting
+        rules changed in 2015–16.
+      </p>
+      <p>
+        Population note: BITRE identifies ABS as its population source. The
+        original ABS extract and revision behind this project’s supplied
+        population tables remain unconfirmed.
+      </p>
+      <div class="source-links">
+        <a
+          href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury"
+          rel="noopener noreferrer"
+          target="_blank"
+          >BITRE source workbooks</a
+        ><a
+          href="https://www.bitre.gov.au/sites/default/files/documents/hospitalised-injury-data-dictionary-september-2023.pdf"
+          rel="noopener noreferrer"
+          target="_blank"
+          >Data dictionary</a
+        >
+      </div>
+      <p>
+        <a href="pages/method.html">Full method and source notes</a> ·
+        <a href="pages/team.html">Project team</a>
+      </p>
+      <h3>Download the exports</h3>
+      <div id="all-downloads"></div>
+      <p class="design-credit">
+        Creative Tim &amp; Simmmple. (n.d.).
+        <cite
+          ><a
+            href="https://www.creative-tim.com/product/vision-ui-dashboard-react"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Vision UI Dashboard React</a
+          ></cite
+        >. Visual design reference.
+      </p>
+    </dialog>
+    <div hidden="" id="chart-tooltip" role="tooltip"></div>
+    <div
+      aria-atomic="true"
+      aria-live="polite"
+      class="sr-only"
+      id="chart-announcement"
+    ></div>
+    <dialog aria-labelledby="help-title" id="help-dialog">
+      <div class="dialog-heading">
+        <h2 id="help-title">How to use this story</h2>
+        <button data-close-dialog="" type="button">Close</button>
+      </div>
+      <p>
+        Use the glowing down button or Next question to keep reading. Use
+        Previous to go back, or jump to a question from the overview or menu.
+        You can also scroll down again at the end of a question to move on.
+      </p>
+      <ul>
+        <li>
+          On a computer, move to the left edge to reveal the menu. The menu
+          button also works with a keyboard or touchscreen. Each question keeps
+          its own chart controls.
+        </li>
+        <li>
+          Hover or focus a mark for its value. Arrow keys move between marks;
+          Escape closes the tooltip.
+        </li>
+        <li>
+          In the state heatmap, arrows move between years and states. Enter or
+          Space selects a state.
+        </li>
+        <li>
+          On touchscreens, tap once for a value and again to select an
+          interactive mark.
+        </li>
+        <li>
+          Open “Describe this chart” for a written explanation or “View data
+          table” for exact figures.
+        </li>
+        <li>
+          Use browser zoom for larger text. The dashboard keeps its dark theme.
+        </li>
+      </ul>
+      <p>
+        Display options add textures or reduce motion.
+      </p>
+    </dialog>
+    <dialog aria-labelledby="display-title" id="display-dialog">
+      <div class="dialog-heading">
+        <h2 id="display-title">Display options</h2>
+        <button data-close-dialog="" type="button">Close</button>
+      </div>
+      <label class="setting"
+        ><input id="texture-option" type="checkbox" /><span
+          ><strong>Add textures</strong>Patterns provide another way to
+          distinguish groups.</span
+        ></label
+      ><label class="setting"
+        ><input id="motion-option" type="checkbox" /><span
+          ><strong>Reduce motion</strong>Use immediate scrolling and updates.
+          Your device preference is also respected.</span
+        ></label
+      >
+    </dialog>
+    <script>
+      // Report startup failures even if the dashboard module cannot run.
+      const loading = document.getElementById("load-status");
+      const startupError = document.getElementById("startup-error");
+      document.body.classList.remove("no-js");
+      function showStartupError() {
+        loading.hidden = true;
+        startupError.hidden = false;
+      }
+      const startupTimer = setTimeout(showStartupError, 15000);
+      document.getElementById("retry-startup").addEventListener("click", () => location.reload());
+      document.addEventListener("DOMContentLoaded", async () => {
+        try {
+          await import("./assets/js/dashboard.js?v=20261204g");
+          loading.hidden = false;
+          startupError.hidden = true;
+        } catch (error) {
+          console.error("Dashboard startup failed:", error);
+          showStartupError();
+        } finally {
+          clearTimeout(startupTimer);
+        }
+      });
+    </script>
+  </body>
 </html>
