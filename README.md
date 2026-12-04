@@ -14,7 +14,7 @@ Open [the local dashboard](http://127.0.0.1:8018/). Serve the repository over HT
 
 ## Dashboard review
 
-The national, age and sex, remoteness, and road user charts are available in the dashboard. State and First Nations chart modules are pending integration. The overview, question links, takeaways and CSV downloads are available. The [website design notes](docs/website-design.md) describe the full story.
+The national, state, age and sex, remoteness, and road user charts are available in the dashboard. First Nations rate, ratio and age charts are pending integration. The overview, question links, takeaways and CSV downloads are available. The [website design notes](docs/website-design.md) describe the full story.
 
 | Location | Purpose |
 | --- | --- |
