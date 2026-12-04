@@ -1,0 +1,365 @@
+/* The road and its lighting belong to the page, rather than a separate card. */
+body[data-chapter="overview"] {
+  background:
+    radial-gradient(ellipse at 54% 54%, #12408099 0, transparent 55%),
+    radial-gradient(ellipse at 30% 94%, #112c60 0, transparent 62%),
+    var(--bg);
+}
+.guided-story .overview-panel {
+  min-height: 0;
+}
+.guided-story #overview .welcome {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 0.95fr);
+  padding: clamp(20px, 3.4vh, 36px) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+#overview .welcome > :not(.welcome-art) {
+  position: relative;
+  z-index: 1;
+}
+#overview .welcome h2 {
+  margin-top: 0;
+}
+#overview .welcome p {
+  max-width: 50ch;
+}
+#overview .welcome-art {
+  display: block;
+  height: clamp(156px, 22vh, 210px);
+  pointer-events: none;
+}
+#overview .welcome-art svg {
+  top: -20%;
+  height: 140%;
+  mask-image: linear-gradient(transparent, #000 22%, #000 76%, transparent);
+}
+#overview .welcome-insight {
+  padding-left: 22px;
+  margin-left: 0;
+}
+#overview .comparison-stat strong {
+  font-variant-numeric: tabular-nums;
+}
+.road-lane {
+  animation: travel-lane 3s linear infinite;
+}
+@keyframes travel-lane {
+  to { stroke-dashoffset: 48; }
+}
+.question-index {
+  position: relative;
+  padding-top: clamp(16px, 2.5vh, 28px);
+  border-top: 1px solid #8cbcf438;
+}
+.question-index h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.question-links {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  grid-template-rows: repeat(3, auto);
+  justify-content: center;
+  column-gap: clamp(44px, 13.5vw, 200px);
+  margin: 0;
+  padding-inline: 1.65em;
+  color: #bdcced;
+}
+.question-links li {
+  padding-left: 3px;
+}
+.question-links li::marker {
+  color: #83beff;
+  font-variant-numeric: tabular-nums;
+}
+.question-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: clamp(36px, 5.25vh, 48px);
+  text-underline-offset: 4px;
+  text-decoration-color: #6a8fbe;
+}
+.question-links a:hover {
+  color: #fff;
+  text-decoration-color: #9bd1ff;
+}
+.conclusion-grid h4 {
+  color: var(--text);
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+.conclusion-grid article p {
+  margin: 0 0 10px;
+}
+.conclusion-grid article p:last-child {
+  margin-bottom: 0;
+}
+.conclusion-grid b {
+  color: var(--text);
+}
+.start-story {
+  display: table;
+  padding: 7px 20px;
+  margin: 18px auto 8px;
+  border: 1px solid #5299db;
+  border-radius: 9px;
+  background: #15365d;
+  font-weight: 700;
+  text-decoration: none;
+}
+.start-story:hover {
+  background: #224d7e;
+}
+
+/* Draw the cross at the centre of the button, independent of font metrics. */
+#method-dialog .dialog-heading {
+  position: sticky;
+  top: -28px;
+  z-index: 1;
+  padding-block: 8px;
+  background: #111d3b;
+}
+#close-method {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+.close-mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.close-mark::before,
+.close-mark::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid currentColor;
+  border-radius: 2px;
+}
+.close-mark::before {
+  transform: rotate(45deg);
+}
+.close-mark::after {
+  transform: rotate(-45deg);
+}
+#close-method:hover {
+  background: #23416a;
+}
+
+.guided-story .story-pagination {
+  position: static;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  padding: 5px 0;
+  margin-top: 2px;
+  background: none;
+}
+.guided-story .story-pagination[hidden],
+.guided-story .story-pagination button[hidden] {
+  display: none;
+}
+.guided-story .story-pagination button,
+.guided-story .story-pagination #story-prev {
+  min-width: 0;
+  width: auto;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #c9e4ff;
+}
+#story-prev,
+#story-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#story-prev {
+  justify-self: start;
+  grid-column: 1;
+}
+#story-next {
+  justify-self: end;
+  grid-column: 3;
+}
+.story-pagination button:is(:hover, :focus-visible) .direction-label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.direction-arrow {
+  font-size: 1.2em;
+  line-height: 1;
+}
+.guided-story .story-pagination #story-cue {
+  position: relative;
+  width: 48px;
+  height: 44px;
+  grid-column: 2;
+  color: #b9e7ff;
+}
+#story-cue .down-mark {
+  position: absolute;
+  left: calc(50% - 8px);
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  filter: drop-shadow(0 0 6px #58b8ff);
+  animation: down-cue 1.85s ease-in-out infinite;
+}
+#story-cue .down-mark + .down-mark {
+  top: 19px;
+  animation-delay: -1.55s;
+}
+@keyframes down-cue {
+  0%, 100% { opacity: 0.24; }
+  35%, 48% { opacity: 1; }
+}
+
+.has-reveal-nav .sidebar {
+  background: #1c3258d9;
+  backdrop-filter: blur(12px);
+  border-color: #8abfff55;
+  box-shadow: 0 10px 28px #02061042;
+  visibility: hidden;
+}
+.has-reveal-nav .sidebar.is-open {
+  visibility: visible;
+}
+.has-reveal-nav .brand {
+  padding: 3px 5px;
+  font-size: 16px;
+}
+.has-reveal-nav .brand-title {
+  font-size: 20px;
+}
+.has-reveal-nav .brand-type small {
+  font-size: 12px;
+  margin-top: 3px;
+  letter-spacing: 0;
+}
+.has-reveal-nav .brand-symbol {
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  object-fit: contain;
+}
+.has-reveal-nav .side-divider {
+  margin: 15px 0;
+}
+.has-reveal-nav .sidebar nav a {
+  font-size: 13px;
+  border: 1px solid #8bb4ed35;
+  background: #12234243;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+.has-reveal-nav .sidebar nav a:is(:hover, :focus-visible) {
+  border-color: #a7d6ff;
+  background: #244e79;
+}
+.has-reveal-nav .sidebar nav a[aria-current="step"] {
+  border-color: #71bcff;
+  background: #224d7e;
+}
+.has-reveal-nav .sidebar .source-card button {
+  border-color: #79b7f6;
+  background: #244c7c;
+  color: #f5faff;
+}
+.has-reveal-nav .sidebar .source-card button:hover {
+  background: #326497;
+}
+.plot [data-emphasis] {
+  transition: opacity 150ms ease;
+}
+.plot .deemphasized {
+  opacity: 0.27;
+}
+.plot .sex-pictogram-row.chart-mark:focus {
+  stroke: none !important;
+  outline: 2px solid #8fc2ff;
+  outline-offset: 2px;
+}
+@media (max-width: 999px) {
+  .guided-story #overview .welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+  #overview .welcome-art {
+    position: absolute;
+    inset: 0 0 0 15%;
+    opacity: 0.25;
+  }
+  #overview .art-caption {
+    display: none;
+  }
+  #overview .welcome-insight {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
+@media (max-width: 600px) {
+  .guided-story #overview .welcome {
+    grid-template-columns: 1fr;
+  }
+  #overview .welcome-insight {
+    padding: 12px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .question-links {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, max-content);
+    grid-template-rows: none;
+  }
+  .question-links a {
+    min-height: 38px;
+  }
+}
+@media (min-width: 1000px) and (min-height: 810px) {
+  .guided-story .story-panel {
+    padding-block: clamp(19px, 2.9vh, 30px);
+  }
+  .guided-story .chapter-intro {
+    margin-bottom: 16px;
+  }
+  .guided-story .national-context {
+    gap: 18px;
+  }
+  .guided-story .takeaway,
+  .guided-story .chart-caveat {
+    margin-top: 12px;
+  }
+  .guided-story .story-pagination {
+    margin-top: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .road-lane, #story-cue .down-mark { animation: none; }
+}
+@media (forced-colors: active) {
+  .has-reveal-nav .sidebar { background: Canvas; }
+  .has-reveal-nav .brand-symbol { background: #1c3258; forced-color-adjust: none; }
+  .plot .deemphasized { opacity: 1; }
+}

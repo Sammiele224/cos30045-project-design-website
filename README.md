@@ -1,53 +1,30 @@
-# Beyond the Crash
+# Road Injuries in Australia
 
-N3RDS · COS30045 · Australian road crash hospitalisation rates, 2011–2021.
+N3RDS · COS30045 Data Visualisation · Australian road traffic hospitalisations, 2011–2021.
 
-This is the starting structure for our website. The pages and chart placeholders are ready. The charts, filters, and final findings still need to be built.
+The overview compares admissions, population rates and recorded bed days. It links to five chart chapters and a final question about what the findings mean for hospital planners and road safety teams.
 
-## Run the website
-
-From this folder, run:
+## Run locally
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8018
 ```
 
-Open `http://localhost:8000/`. You can also use `npm start` if Node.js is installed. No package installation is needed for the starter pages.
+Open [the local dashboard](http://127.0.0.1:8018/). Serve the repository over HTTP so the browser can load the chart CSVs. D3 is bundled with the website.
 
-## Where things go
+## Dashboard review
 
-```text
-.
-├── index.html              Home page
-├── pages/
-│   ├── explore.html        Five chart placeholders
-│   ├── method.html         Data source and method notes
-│   └── team.html           Team members and responsibilities
-├── assets/
-│   └── css/
-│       └── site.css        Shared styles for every page
-├── data/
-│   ├── README.md           Notes about the chart data
-│   └── processed/          Checked CSV files will go here
-├── .gitignore
-├── package.json
-└── README.md
-```
+The national, state, age and sex, remoteness, and road user charts are available in the dashboard. First Nations rate, ratio and age charts are pending integration. The overview, question links, takeaways and CSV downloads are available. The [website design notes](docs/website-design.md) describe the full story.
 
-When we add chart code, put it in `assets/js/`. Put website images in `assets/images/` when needed. Add folders as we use them.
-
-## Planned charts
-
-| Question | Chart |
+| Location | Purpose |
 | --- | --- |
-| How did the national rate change? | Line chart with annual rates and a three-year average |
-| Which states had higher rates? | Ranked horizontal bars with a national reference |
-| How do rates differ by age and sex? | Heatmap with exact values |
-| How did the First Nations rate ratio change? | Area chart with a reference at 1.00 |
-| How do rates differ by remoteness? | Side-by-side columns with a table below |
+| `index.html` | Dashboard, chart chapters and source dialogs |
+| `assets/js/` | Data validation, navigation, shared chart controls and D3 modules |
+| `assets/js/charts/extensions.js` | Registration of the companion chart renderers |
+| `assets/css/` | Dashboard styling, responsive layout and reduced motion |
+| `data/processed/` | Ten prepared CSV tables |
+| `pages/` | Chart directory, method and team pages |
 
-Rates use hospitalisations per 100,000 people. The rate-ratio chart uses a ratio instead. Check every figure against the final KNIME exports before adding findings.
+Available charts offer descriptions, exact values and CSV links. Missing and suppressed values remain unavailable. The [method page](pages/method.html) explains the source limits, population denominators and changes in admission criteria.
 
-## Working together
-
-Use a branch for each task and ask the other member to review the pull request before merging into `main`. Keep slides, screenshots of old designs, temporary files, and earlier website copies outside this website repo.
+Mercury deployment, the portable KNIME run and participant usability sessions are pending.

@@ -1,0 +1,541 @@
+/* A single active question keeps the story compact without clipping its details. */
+.guided-story .workspace {
+  margin-left: 0;
+  padding: 18px clamp(20px, 4vw, 72px) 12px;
+  max-width: 1720px;
+  margin-inline: auto;
+}
+.guided-story .app-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+  min-height: 44px;
+}
+.toolbar-start,
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.toolbar-start p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.guided-story .chapter-menu {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  background: #142a4e;
+  border: 1px solid #385478;
+  border-radius: 12px;
+}
+.toolbar-button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #344f74;
+  border-radius: 9px;
+  background: #122342;
+  color: var(--text);
+  font-size: 13px;
+}
+.toolbar-button svg {
+  width: 18px;
+  height: 18px;
+}
+.app-toolbar .export-button {
+  margin: 0;
+  min-height: 40px;
+}
+.guided-story .page-heading {
+  margin-bottom: 24px;
+}
+.guided-story .page-heading h1 {
+  font-size: clamp(25px, 2.9vw, 40px);
+  line-height: 1.25;
+  max-width: 1050px;
+}
+.guided-story .page-heading > div:first-child {
+  max-width: none;
+}
+.guided-story .metrics {
+  margin-bottom: 20px;
+}
+.guided-story .welcome {
+  margin-bottom: 0;
+}
+.guided-story .overview-panel {
+  min-height: min(620px, calc(100svh - 210px));
+}
+.guided-story .story-panel {
+  margin: 0;
+  padding: 22px 26px;
+  scroll-margin: 0;
+}
+.guided-story .chapter-step {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 7px;
+  color: #a5bad9;
+}
+.guided-story .chapter-question {
+  font-size: clamp(22px, 2.35vw, 32px);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  max-width: 1100px;
+}
+.chapter-question:focus,
+h1:focus {
+  outline: none;
+}
+.finding-heading {
+  color: #d2e6ff;
+  font-size: 17px;
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+.guided-story .chapter-intro {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.guided-story .how-to {
+  margin: 5px 0 10px;
+}
+.guided-story .takeaway {
+  margin: 14px 0 4px;
+}
+.guided-story .transition {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+.guided-story .chart-caveat {
+  margin: 10px 0;
+}
+.national-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(310px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.national-grid > * {
+  min-width: 0;
+}
+.national-context {
+  display: grid;
+  gap: 18px;
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+.national-context .how-to {
+  font-size: 12px;
+}
+.mini-chart h3 {
+  font-size: 14px;
+}
+.mini-chart .chart-support {
+  margin-top: 3px;
+}
+.mini-chart .chart-actions summary {
+  min-height: 28px;
+  padding: 4px 0;
+}
+.mini-chart .source-note {
+  font-size: 12px;
+  margin-top: 0;
+}
+.mini-chart .source-note a {
+  min-height: 24px;
+}
+.guided-story .national-grid > .chart-card #trend-chart {
+  margin-top: 15px;
+}
+.people-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 30px;
+  align-items: start;
+}
+.people-grid > * {
+  min-width: 0;
+}
+.part-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 16px;
+}
+.part-controls .year-control {
+  width: min(330px, 100%);
+}
+.part-controls .how-to {
+  max-width: 450px;
+}
+.sex-readout {
+  font-size: 13px;
+  color: #c6d9f5;
+  margin: 14px 0 4px;
+}
+.detail-age {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.detail-age > summary {
+  min-height: 38px;
+  padding: 10px 0;
+  color: #aed1ff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.detail-age > article {
+  margin-top: 10px;
+}
+.guided-story .story-pagination {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 15px 0 12px;
+  background: linear-gradient(0deg, #080f29 80%, #080f2900);
+  margin-top: 8px;
+}
+.story-pagination button {
+  min-width: 150px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: #1a70c1;
+  border: 1px solid #5296d8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.story-pagination #story-prev {
+  background: #142440;
+  border-color: #3d5576;
+}
+.story-pagination button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.story-progress {
+  min-width: 130px;
+  width: min(250px, 30vw);
+  text-align: center;
+}
+.story-progress span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.story-progress-track {
+  margin-top: 7px;
+  height: 3px;
+  border-radius: 3px;
+  background: #243852;
+  overflow: hidden;
+}
+#story-progress-fill {
+  display: block;
+  height: 100%;
+  background: #72baff;
+  transition: width 0.25s ease;
+}
+.guided-story .footer {
+  margin-top: 5px;
+  padding-top: 5px;
+  padding-bottom: 0;
+}
+.guided-story .footer span {
+  font-size: 12px;
+}
+.stage-enter .chapter-step,
+.stage-enter .chapter-question {
+  animation: question-in 0.3s ease both;
+}
+.stage-enter .chapter-content {
+  animation: content-in 0.4s 0.14s ease both;
+}
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes content-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Reveal the chapter menu from the left edge. */
+.sidebar-reveal {
+  display: none;
+}
+.has-reveal-nav .sidebar-reveal {
+  display: block;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  z-index: 12;
+}
+.has-reveal-nav .sidebar {
+  display: flex;
+  width: 262px;
+  left: 12px;
+  top: 70px;
+  bottom: 12px;
+  padding: 24px 17px 18px;
+  opacity: 0;
+  transform: translateX(calc(-100% - 22px));
+  pointer-events: none;
+  transition:
+    transform 0.2s ease,
+    opacity 0.16s ease;
+  z-index: 20;
+  box-shadow: 8px 0 45px #0005;
+  background: linear-gradient(160deg, #101936, #071029);
+}
+.has-reveal-nav .sidebar.is-open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.has-reveal-nav .brand {
+  gap: 12px;
+  letter-spacing: 0;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.has-reveal-nav .brand-symbol {
+  background: #163f6d;
+  border: 1px solid #4a7db0;
+  color: #cceaff;
+  font: 800 19px/1 var(--font);
+  letter-spacing: -1px;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+}
+.has-reveal-nav .brand-symbol img {
+  display: block;
+  width: 42px;
+  height: 42px;
+}
+.has-reveal-nav .brand small {
+  font-family: var(--font);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+.has-reveal-nav .sidebar nav a[aria-current="step"] {
+  background: linear-gradient(90deg, #1e3e6b, #142a4f);
+  color: #fff;
+}
+.has-reveal-nav .side-divider {
+  margin: 20px 0;
+}
+@media (min-width: 1100px) {
+  .guided-story .state-pair {
+    grid-template-columns: 1.12fr 1fr;
+  }
+  .guided-story .people-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .guided-story .road-pair {
+    grid-template-columns: 0.9fr 1.2fr;
+  }
+}
+@media (max-width: 1000px) {
+  .national-grid,
+  .people-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .national-context {
+    grid-template-columns: 1fr 1fr;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    gap: 20px;
+  }
+  .guided-story .overview-panel {
+    min-height: 0;
+  }
+}
+@media (max-width: 650px) {
+  .guided-story .workspace {
+    padding: 12px 15px 10px;
+  }
+  .guided-story .app-toolbar {
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+  .toolbar-start,
+  .toolbar-actions {
+    gap: 8px;
+  }
+  .toolbar-start p {
+    font-size: 12px;
+  }
+  .toolbar-button span {
+    display: none;
+  }
+  .toolbar-button {
+    padding: 9px;
+  }
+  .app-toolbar .export-button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .app-toolbar .export-button svg {
+    display: none;
+  }
+  .guided-story .story-panel {
+    padding: 18px 15px;
+  }
+  .guided-story .chapter-question {
+    font-size: 22px;
+  }
+  .guided-story .finding-heading {
+    font-size: 15px;
+  }
+  .guided-story .chapter-intro {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .national-context {
+    grid-template-columns: 1fr;
+  }
+  .part-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+  .part-controls .year-control {
+    width: 100%;
+  }
+  .people-grid {
+    gap: 16px;
+  }
+  .story-pagination {
+    gap: 10px !important;
+  }
+  .story-pagination button {
+    min-width: 0;
+    width: 112px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .story-progress {
+    min-width: 75px;
+    width: 90px;
+  }
+  .story-progress span {
+    font-size: 12px;
+  }
+  .guided-story .footer > span:nth-child(2) {
+    display: none;
+  }
+  .has-reveal-nav .sidebar {
+    max-width: calc(100vw - 24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-enter .chapter-step,
+  .stage-enter .chapter-question,
+  .stage-enter .chapter-content {
+    animation: none;
+  }
+  .has-reveal-nav .sidebar,
+  #story-progress-fill {
+    transition: none;
+  }
+}
+.reduce-motion .stage-enter * {
+  animation: none !important;
+}
+@media (forced-colors: active) {
+  .guided-story .story-pagination,
+  .toolbar-button {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+  .story-pagination button {
+    background: ButtonFace;
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+  .story-progress-track {
+    background: CanvasText;
+  }
+  #story-progress-fill {
+    background: Highlight;
+  }
+}
+
+@media (min-width: 1100px) {
+  #age {
+    position: relative;
+  }
+  #age .part-controls {
+    position: absolute;
+    top: 98px;
+    right: 26px;
+    width: 300px;
+    padding: 0;
+  }
+  #age .part-controls > .how-to {
+    display: none;
+  }
+  #age .finding-heading,
+  #age .chapter-intro {
+    padding-right: 330px;
+  }
+  .people-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+/* Keep the menu available while a chart description or data table is open. */
+.guided-story .app-toolbar {
+ position:sticky;
+ top:0;
+ z-index:10;
+ padding-block:6px;
+ background:#080f29ed;
+ backdrop-filter:blur(8px);
+}
+@media (forced-colors:active) {
+ .guided-story .app-toolbar { background:Canvas; }
+}
+
+@media (forced-colors:active) {
+ .has-reveal-nav .sidebar { background:Canvas; color:CanvasText; }
+}
