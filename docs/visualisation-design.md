@@ -10,7 +10,7 @@ The complete design has 14 chart views across five chapters, with the four road 
 | Remoteness and First Nations | Remoteness dumbbells, annual rate lines, ratio and optional paired age bars | Separate within-area comparisons, annual rates and the relative gap |
 | Road users | Admission-share bars and four indexed trend panels | Compare group shares and rate growth using separate views |
 
-The current review branch includes the age and sex charts, remoteness dumbbells and road user charts. National, state and First Nations modules await integration.
+The current dashboard includes the national charts, age and sex charts, remoteness dumbbells and road user charts. State and First Nations modules await integration.
 
 ## Details and limitations
 

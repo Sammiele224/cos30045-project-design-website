@@ -1,2 +1,5 @@
-/* Register companion chart renderers here when their modules are integrated. */
-export const chartExtensions = {};
+/* Register companion chart modules as they are integrated. */
+import { trendChart } from "./trend.js?v=20261204b";
+import { nationalContext } from "./national-context.js?v=20261204b";
+
+export const chartExtensions = { trendChart, nationalContext };
