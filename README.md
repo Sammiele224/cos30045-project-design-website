@@ -66,4 +66,6 @@ The redesign was checked locally in Chromium and WebKit at desktop and phone wid
 
 The Remoteness and First Nations chapter includes the endpoint comparisons, annual rates, the separate rate-ratio chart and the expandable age comparison. The national, state and First Nations chart modules are registered in [`extensions.js`](assets/js/charts/extensions.js).
 
-The final Mercury URL and tested revision will be recorded after deployment is verified. The portable KNIME run and participant usability sessions remain open. [Mercury release](https://cos30049projectbook.atlassian.net/browse/CD-83) · [Portable workflow check](https://cos30049projectbook.atlassian.net/browse/CD-94) · [Usability sessions](https://cos30049projectbook.atlassian.net/browse/CD-62)
+The website deployed to COS30045 Mercury uses revision [`9178938`](../../commit/91789387da5d137e0a0bc08bea45b2f8bc1089cc). The live check confirmed that Mercury served all 39 release files and rendered all 14 chart views in desktop Chromium. The packaged release also passed desktop and mobile checks in Chromium and WebKit. Use the course submission link and sign in with an authorised Swinburne account.
+
+The portable KNIME run and participant usability sessions remain open. [Mercury release](https://cos30049projectbook.atlassian.net/browse/CD-83) · [Portable workflow check](https://cos30049projectbook.atlassian.net/browse/CD-94) · [Usability sessions](https://cos30049projectbook.atlassian.net/browse/CD-62)
