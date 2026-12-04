@@ -1,19 +1,21 @@
-# Chart data
+# Dashboard data
 
-Put the checked CSV exports from KNIME in `processed/`. The folder is empty for now; `.gitkeep` lets Git keep the empty folder.
+The dashboard reads these ten supplied CSV tables without changing the source files:
 
-Expected files:
-
-- `rates_national_year.csv`
-- `rates_state_year.csv`
-- `rates_national_age_sex.csv`
-- `rates_first_nations_year.csv`
+- `rates_first_nations_age.csv`
 - `rates_first_nations_ratio.csv`
 - `rates_first_nations_remoteness.csv`
+- `rates_first_nations_year.csv`
+- `rates_national_age_sex.csv`
+- `rates_national_remoteness.csv`
+- `rates_national_road_user.csv`
+- `rates_national_year.csv`
+- `rates_state_road_user.csv`
+- `rates_state_year.csv`
 
-Before adding a file, check its years, groups, column names, missing values, and rate units. Keep these names so the website and the method page refer to the same files.
+Six tables come from the saved final KNIME export set. The additional national remoteness, First Nations age, national road-user and state road-user tables come from the supplied prepared data. This update does not rerun KNIME.
 
-Record the source release and the KNIME steps on `pages/method.html`. Raw workbooks and the KNIME workflow belong with the team's analysis files outside this website repo.
+Hospitalisation counts use BITRE’s September 2023 release, based on AIHW records. BITRE identifies ABS as its population source; the original extract and revision behind the supplied population tables remain unconfirmed. See `pages/method.html` for definitions and limitations. Missing and suppressed cells are not converted to zero.
 
 ## rates_state_year.csv
 - 88 rows: 8 states and territories (ACT, NSW, NT, Qld, SA, Tas, Vic, WA) by 11 years. Key: `state` + `year`.
